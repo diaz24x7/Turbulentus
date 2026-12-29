@@ -38,7 +38,6 @@
         }
     </script>
     <style>
-        /* Custom scrollbar matching the aesthetic */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -61,43 +60,110 @@
         }
 
         .text-glow {
-            text-shadow: 0 0 10px rgba(122, 17, 22, 0.7), 0 0 20px rgba(153, 27, 27, 0.4);
+            text-shadow: 0 0 12px rgba(122, 17, 22, 0.85), 0 0 26px rgba(153, 27, 27, 0.5);
+        }
+
+        .text-glow-sulfur {
+            text-shadow: 0 0 12px rgba(220, 215, 163, 0.45), 0 0 28px rgba(122, 17, 22, 0.4);
         }
 
         .border-glow {
-            box-shadow: 0 0 15px rgba(122, 17, 22, 0.5);
+            box-shadow: 0 0 20px rgba(122, 17, 22, 0.45);
         }
 
-        /* Cosmic vortex simulation background */
+        /* Tarjeta sólida para descanso visual */
+        .solid-card {
+            background-color: #111014;
+            border: 1px solid #262329;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .solid-card:hover {
+            border-color: rgba(122, 17, 22, 0.75);
+            box-shadow: 0 0 18px rgba(122, 17, 22, 0.22);
+        }
+
+        /* Vórtice cósmico de la portada */
         .vortex-bg {
-            background: radial-gradient(circle at center, rgba(56, 11, 14, 0.4) 0%, rgba(11, 10, 12, 1) 70%);
+            background-color: #0B0A0C;
+            background-image:
+                radial-gradient(circle at center, rgba(122, 17, 22, 0.48) 0%, rgba(56, 11, 14, 0.35) 34%, rgba(11, 10, 12, 1) 74%),
+                radial-gradient(circle at 80% 20%, rgba(220, 215, 163, 0.1) 0%, transparent 40%);
+        }
+
+        /* Cabeceras cósmicas sutiles por vista */
+        .view-header-crimson {
+            background: linear-gradient(180deg, rgba(122, 17, 22, 0.35) 0%, rgba(56, 11, 14, 0.25) 55%, rgba(11, 10, 12, 1) 100%);
+        }
+
+        .view-header-steel {
+            background: linear-gradient(180deg, rgba(142, 146, 153, 0.16) 0%, rgba(11, 10, 12, 1) 100%);
+        }
+
+        .view-header-sulfur {
+            background: linear-gradient(180deg, rgba(220, 215, 163, 0.14) 0%, rgba(56, 11, 14, 0.18) 55%, rgba(11, 10, 12, 1) 100%);
+        }
+
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-view:not(.hidden) {
+            animation: viewFadeIn 0.25s ease-out;
         }
     </style>
 </head>
 
-<body class="bg-void text-bone font-sans selection:bg-crimson selection:text-white overflow-x-hidden">
+<body
+    class="bg-void text-bone font-sans selection:bg-crimson selection:text-white overflow-x-hidden min-h-screen flex flex-col">
 
-    <!-- Canvas para efecto de cenizas y distorsión cósmica en el fondo (z-30 para superponerse sutilmente sobre los fondos oscuros) -->
-    <canvas id="particlesCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-30 opacity-45"></canvas>
+    <!-- Canvas de cenizas y ascuas (z-20 para verse sobre los fondos sólidos de toda la página, sin bloquear clics) -->
+    <canvas id="particlesCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-20 opacity-55"></canvas>
 
     <!-- Header / Barra de Navegación -->
-    <header class="fixed top-0 left-0 w-full bg-void/90 backdrop-blur-md border-b border-crimson/30 z-50">
+    <header class="fixed top-0 left-0 w-full bg-void/95 backdrop-blur-sm border-b border-crimson/35 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="#inicio" class="flex items-center gap-2">
-                <span class="font-metal text-2xl tracking-wider text-crimson-glow text-glow">TURBULENTUS</span>
+                <span class="font-metal text-2xl tracking-wider text-bone text-glow">TURBULENTUS</span>
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest font-medium">
-                <a href="#musica" class="hover:text-crimson-glow transition duration-300">Música</a>
-                <a href="#galeria" class="hover:text-crimson-glow transition duration-300">Galería</a>
-                <a href="#tour" class="hover:text-crimson-glow transition duration-300">Rituales</a>
-                <a href="#bio" class="hover:text-crimson-glow transition duration-300">Manifiesto</a>
-                <a href="#tienda" class="hover:text-crimson-glow transition duration-300">Hordas Shop</a>
-                <a href="#contacto" class="hover:text-crimson-glow transition duration-300">Booking</a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm uppercase tracking-widest font-medium text-steel">
+                <a href="#inicio"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Inicio</a>
+                <a href="#musica"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Música</a>
+                <a href="#galeria"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Galería</a>
+                <a href="#tour"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Fechas</a>
+                <a href="#bio"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Bio</a>
+                <a href="#tienda"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-bone transition duration-200">Tienda</a>
+                <a href="#contacto"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-sulfur transition duration-200">Booking</a>
             </nav>
-            <div class="flex items-center gap-4">
-                <!-- Botón Carrito -->
-                <button onclick="toggleCart()"
-                    class="relative p-2 text-bone hover:text-crimson-glow transition z-50">
+
+            <div class="flex items-center gap-2 md:gap-3">
+                <!-- Control de audio GLOBAL (siempre visible en desktop y mobile) -->
+                <button onclick="toggleAmbientSynth()" id="header-synth-btn" data-no-random-audio="true"
+                    aria-label="Controlar atmósfera de audio"
+                    class="flex items-center gap-2 px-2.5 py-1.5 bg-[#111014] border border-[#262329] hover:border-crimson text-bone text-[11px] uppercase tracking-widest transition">
+                    <span id="header-synth-dot" class="inline-block h-2 w-2 rounded-full bg-steel"></span>
+                    <span id="header-synth-label" class="hidden sm:inline">Audio off</span>
+                </button>
+
+                <!-- Botón Pedido / Carrito -->
+                <button onclick="toggleCart()" data-no-random-audio="true"
+                    class="relative p-2 text-bone hover:text-sulfur transition z-50" aria-label="Abrir pedido">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -106,9 +172,11 @@
                     <span id="cart-count"
                         class="absolute -top-1 -right-1 bg-crimson text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center opacity-0 transition-opacity">0</span>
                 </button>
+
                 <!-- Botón Menú Móvil -->
-                <button onclick="toggleMobileMenu()"
-                    class="md:hidden p-2 text-bone hover:text-crimson-glow transition z-50">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" data-no-random-audio="true"
+                    class="md:hidden p-2 text-bone hover:text-sulfur transition z-50" aria-label="Abrir menú"
+                    aria-expanded="false">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -117,732 +185,636 @@
                 </button>
             </div>
         </div>
+
         <!-- Menú Móvil Desplegable -->
         <div id="mobile-menu"
-            class="hidden md:hidden bg-void/95 border-b border-crimson/30 px-4 py-4 flex flex-col gap-4 text-center uppercase tracking-widest text-sm z-50">
-            <a href="#musica" onclick="toggleMobileMenu()"
-                class="hover:text-crimson-glow transition py-2 border-b border-gray-900">Música</a>
-            <a href="#galeria" onclick="toggleMobileMenu()"
-                class="hover:text-crimson-glow transition py-2 border-b border-gray-900">Galería</a>
-            <a href="#tour" onclick="toggleMobileMenu()"
-                class="hover:text-crimson-glow transition py-2 border-b border-gray-900">Rituales</a>
-            <a href="#bio" onclick="toggleMobileMenu()"
-                class="hover:text-crimson-glow transition py-2 border-b border-gray-900">Manifiesto</a>
-            <a href="#tienda" onclick="toggleMobileMenu()"
-                class="hover:text-crimson-glow transition py-2 border-b border-gray-900">Hordas Shop</a>
-            <a href="#contacto" onclick="toggleMobileMenu()" class="hover:text-crimson-glow transition py-2">Booking</a>
+            class="hidden md:hidden bg-void border-b border-crimson/35 px-4 py-4 flex flex-col gap-2 text-center uppercase tracking-widest text-sm z-50">
+            <a href="#inicio" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Inicio</a>
+            <a href="#musica" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Música</a>
+            <a href="#galeria" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Galería</a>
+            <a href="#tour" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Fechas</a>
+            <a href="#bio" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Bio</a>
+            <a href="#tienda" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2 border-b border-[#262329]">Tienda</a>
+            <a href="#contacto" onclick="closeMobileMenu()"
+                class="mobile-nav-link hover:text-sulfur transition py-2">Booking</a>
         </div>
     </header>
 
-    <!-- Héroe / Inicio con el Logo Brutal Rediseñado -->
-    <section id="inicio"
-        class="relative min-h-screen flex flex-col justify-center items-center pt-20 px-4 overflow-hidden vortex-bg z-10">
-        <!-- Fondo de Nebulosa de fondo adicional en HTML -->
-        <div class="absolute inset-0 bg-cover bg-center mix-blend-color-dodge opacity-40 pointer-events-none"
-            style="background-image: url('logo.jpeg'); filter: blur(2px);">
-        </div>
+    <!-- CONTENEDOR PRINCIPAL SPA -->
+    <main class="relative z-10 flex-1 pt-16">
 
-        <div class="max-w-4xl w-full text-center z-10 space-y-8 mt-6">
-            <!-- Imagen del Logo Integrada -->
-            <div class="relative inline-block group select-none">
-                <div
-                    class="absolute -inset-1 rounded-lg bg-gradient-to-r from-crimson to-black opacity-40 blur-xl group-hover:opacity-75 transition duration-1000 group-hover:duration-200">
+        <!-- VISTA 0: INICIO -->
+        <section id="inicio"
+            class="page-view relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 py-12 overflow-hidden vortex-bg">
+            <div class="absolute inset-0 bg-cover bg-center mix-blend-color-dodge opacity-30 pointer-events-none"
+                style="background-image: url('logo.jpeg'); filter: blur(3px);">
+            </div>
+
+            <div class="max-w-4xl w-full text-center z-10 space-y-8">
+                <div class="relative inline-block group select-none">
+                    <div
+                        class="absolute -inset-1 rounded-lg bg-gradient-to-r from-crimson via-crimson-dark to-void opacity-70 blur-2xl group-hover:opacity-95 transition duration-700">
+                    </div>
+                    <img src="logo.jpeg" alt="Turbulentus Logo - Arrasando mundos"
+                        class="relative max-w-full max-h-[50vh] h-auto mx-auto rounded-lg shadow-2xl border border-crimson/40 transform transition duration-500 hover:scale-[1.02]">
                 </div>
-                <img src="logo.jpeg" alt="Turbulentus Logo"
-                    class="relative max-w-full h-auto mx-auto rounded-lg shadow-2xl border border-crimson/20 transform transition duration-500 hover:scale-[1.02]">
+
+                <div class="max-w-2xl mx-auto space-y-4">
+                    <p
+                        class="font-horror text-3xl md:text-4xl text-sulfur tracking-widest text-glow-sulfur animate-pulse">
+                        LA DEVASTACIÓN HA LLEGADO
+                    </p>
+                    <p
+                        class="text-bone/90 text-sm md:text-base tracking-widest uppercase leading-relaxed max-w-xl mx-auto">
+                        La turbulencia no pide permiso, Entra al círculo.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="toggleAmbientSynth()" id="synth-btn" data-no-random-audio="true"
+                        class="px-6 py-3 bg-crimson hover:bg-crimson-glow text-white text-xs tracking-widest uppercase font-bold border border-crimson/60 transition duration-300 shadow-lg flex items-center gap-2">
+                        <span id="hero-synth-dot" class="inline-block h-2.5 w-2.5 rounded-full bg-sulfur"></span>
+                        <span id="synth-text">Activar atmósfera</span>
+                    </button>
+                    <a href="#musica"
+                        class="px-6 py-3 bg-[#111014] hover:bg-crimson/20 text-bone text-xs tracking-widest uppercase font-bold border border-[#262329] hover:border-crimson transition duration-300">
+                        Escuchar Catarsis
+                    </a>
+                </div>
             </div>
 
-            <!-- Manifiesto de insignificancia -->
-            <div class="max-w-2xl mx-auto space-y-4">
-                <p class="font-horror text-2xl md:text-3xl text-crimson-glow tracking-widest text-glow animate-pulse">
-                    LA TURBULENCIA HA LLEGADO
-                </p>
-                <p
-                    class="text-steel text-sm md:text-base tracking-widest uppercase leading-relaxed max-w-xl mx-auto">
-                    Ante el colapso, tu existencia no es más que ceniza arrastrada por TURBULENTUS. Abre los oídos a la
-                    oscuridad.
-                </p>
+            <div class="section-outro max-w-4xl w-full z-10 mt-14" data-next="musica" data-next-label="Música"></div>
+        </section>
+
+        <!-- VISTA 1: MÚSICA & DISCOGRAFÍA -->
+        <section id="musica" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-crimson border-b border-crimson/25 py-12 px-4 text-center">
+                <h2 class="font-metal text-5xl md:text-6xl text-bone text-glow tracking-wider">CATARSIS</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+                <p class="text-steel text-xs tracking-widest uppercase mt-2">Diez cortes en preparación.</p>
             </div>
 
-            <!-- Botón Atmosférico del Sintetizador Cósmico -->
-            <div class="pb-8 flex flex-wrap justify-center gap-4">
-                <button onclick="toggleAmbientSynth()" id="synth-btn"
-                    class="px-6 py-3 bg-gradient-to-r from-crimson-dark to-crimson hover:from-crimson hover:to-crimson-glow text-white text-xs tracking-widest uppercase font-bold border border-crimson/50 rounded-none transition duration-300 shadow-lg hover:shadow-red-900/50 flex items-center gap-2">
-                    <span class="relative flex h-3 w-3">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                    </span>
-                    <span id="synth-text">Activar Atmosfera</span>
-                </button>
-                <a href="#musica"
-                    class="px-6 py-3 bg-transparent hover:bg-white/5 text-bone text-xs tracking-widest uppercase font-bold border border-gray-700 hover:border-crimson transition duration-300">
-                    Escuchar Album
-                </a>
+            <div class="max-w-6xl mx-auto px-4 pt-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="relative group solid-card overflow-hidden border-glow">
+                            <img src="logo.jpeg" alt="Portada de Álbum Catarsis"
+                                class="w-full h-auto transform transition duration-500 group-hover:scale-105 opacity-95">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent flex items-end p-6">
+                                <div>
+                                    <span
+                                        class="bg-crimson text-white text-[10px] uppercase tracking-widest px-2 py-1 font-bold">Álbum
+                                        debut</span>
+                                    <h3 class="font-metal text-4xl text-bone text-glow mt-2">CATARSIS</h3>
+                                    <p class="text-sulfur text-xs tracking-widest uppercase">Lanzamiento 2027</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="https://spotify.com" target="_blank"
+                                class="py-3 solid-card hover:border-green-600/60 text-xs uppercase tracking-wider">Spotify</a>
+                            <a href="https://bandcamp.com" target="_blank"
+                                class="py-3 solid-card hover:border-sky-600/60 text-xs uppercase tracking-wider">Bandcamp</a>
+                            <a href="https://youtube.com" target="_blank"
+                                class="py-3 solid-card hover:border-crimson text-xs uppercase tracking-wider">YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 solid-card p-6 md:p-8 space-y-6">
+                        <h4 class="font-metal text-2xl text-bone tracking-wider">Estructuras del Abismo</h4>
+
+                        <div class="space-y-2">
+                            <div onclick="selectTrack(1)" id="track-1"
+                                class="track-row flex items-center justify-between p-3 bg-crimson-dark/25 border border-crimson/40 hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">01</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-white">Artefacto
+                                            Obsoleto</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-sulfur font-bold">02:07</span>
+                            </div>
+                            <div onclick="selectTrack(2)" id="track-2"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">02</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Metal Head</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">03:50</span>
+                            </div>
+                            <div onclick="selectTrack(3)" id="track-3"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">03</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Tombo</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">02:50</span>
+                            </div>
+                            <div onclick="selectTrack(4)" id="track-4"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">04</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Culpa Y Dolor
+                                        </p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">04:13</span>
+                            </div>
+                            <div onclick="selectTrack(5)" id="track-5"
+                                class="track-row flex items-center justify-between p-3 bg-crimson-dark/25 border border-crimson/40 hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-sulfur">05</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-white">Catarsis</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-sulfur font-bold">03:53</span>
+                            </div>
+                            <div onclick="selectTrack(6)" id="track-6"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">06</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Jacko</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">02:54</span>
+                            </div>
+                            <div onclick="selectTrack(7)" id="track-7"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">07</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Cerdox</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">03:10</span>
+                            </div>
+                            <div onclick="selectTrack(8)" id="track-8"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-sulfur">08</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">La Purga</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-sulfur font-bold">03:49</span>
+                            </div>
+                            <div onclick="selectTrack(9)" id="track-9"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">09</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">Bruja Maniaca
+                                        </p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Black Death</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">03:27</span>
+                            </div>
+                            <div onclick="selectTrack(10)" id="track-10"
+                                class="track-row flex items-center justify-between p-3 bg-void border border-[#262329] hover:border-crimson-glow cursor-pointer transition">
+                                <div class="flex items-center gap-4">
+                                    <span class="font-metal text-xl text-steel">10</span>
+                                    <div>
+                                        <p class="font-bold text-sm tracking-wider uppercase text-bone">RIP</p>
+                                        <p class="text-[10px] text-steel uppercase tracking-widest">Thrash Black</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-steel font-bold">03:40</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-[#262329] pt-6">
+                            <h5 class="text-xs font-bold uppercase tracking-widest text-sulfur mb-3">Letras</h5>
+                            <div class="bg-void p-4 border border-[#262329] h-40 overflow-y-auto text-sm text-bone leading-relaxed font-mono"
+                                id="lyrics-content">
+                                Selecciona un tema para revelar los fragmentos del caos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-outro mt-20" data-next="galeria" data-next-label="Galería"></div>
             </div>
-        </div>
+        </section>
 
-        <!-- Indicador de Scroll -->
-        <div hidden class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center animate-bounce opacity-60">
-            <span class="text-xs tracking-widest text-steel uppercase">Descender</span>
-            <svg class="w-4 h-4 text-crimson-glow mx-auto mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 1: MÚSICA & DISCOGRAFÍA (Prioridad 1) -->
-    <section id="musica" class="relative py-24 px-4 bg-black/90 border-t border-crimson/20 z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-metal text-5xl md:text-6xl text-white tracking-wider">PROPAGACIÓN</h2>
-                <div class="w-24 h-1 bg-crimson mx-auto mt-4"></div>
-                <p class="text-steel text-xs tracking-widest uppercase mt-2">Compendios de disolución y colapso</p>
+        <!-- VISTA 2: GALERÍA VISUAL -->
+        <section id="galeria" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-steel border-b border-[#262329] py-12 px-4 text-center">
+                <h2 class="font-metal text-5xl md:text-6xl text-bone text-glow tracking-wider">VISIONES DEL COLAPSO</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+                <p class="text-steel text-xs tracking-widest uppercase mt-2">Aquí es donde se acaba el mundo. Pruebas de
+                    la turbulencia real.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Álbum principal / Reproductor -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="relative group border border-crimson/30 overflow-hidden">
-                        <img src="logo.jpeg" alt="Portada de Álbum"
-                            class="w-full h-auto transform transition duration-500 group-hover:scale-105 opacity-80">
+            <div class="max-w-6xl mx-auto px-4 pt-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="relative group overflow-hidden solid-card">
+                        <img src="concierto.jpg" alt="Concierto Turbulentus"
+                            class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-105 filter grayscale hover:grayscale-0">
                         <div
-                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end p-6">
-                            <div>
-                                <span
-                                    class="bg-crimson text-white text-[10px] uppercase tracking-widest px-2 py-1 font-bold">Lanzamiento
-                                    2027</span>
-                                <h3 class="font-metal text-3xl text-white mt-2">CATARSIS</h3>
-                                <p class="text-steel text-xs tracking-wider">Álbum Debut Completo</p>
-                            </div>
+                            class="absolute inset-0 bg-void/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                            <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Live en Bogotá</span>
+                            <h3 class="text-lg font-bold uppercase text-white mt-1">Devastación del Círculo</h3>
+                            <p class="text-xs text-bone mt-1">Cuando la masa se vuelve una sola fuerza.</p>
                         </div>
                     </div>
 
-                    <!-- Enlaces Externos -->
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <a href="https://spotify.com" target="_blank"
-                            class="py-3 bg-zinc-900 hover:bg-green-900/30 border border-zinc-800 hover:border-green-600/50 text-xs uppercase tracking-wider transition duration-300">
-                            Spotify
-                        </a>
-                        <a href="https://bandcamp.com" target="_blank"
-                            class="py-3 bg-zinc-900 hover:bg-sky-900/30 border border-zinc-800 hover:border-sky-600/50 text-xs uppercase tracking-wider transition duration-300">
-                            Bandcamp
-                        </a>
-                        <a href="https://youtube.com" target="_blank"
-                            class="py-3 bg-zinc-900 hover:bg-red-900/30 border border-zinc-800 hover:border-red-600/50 text-xs uppercase tracking-wider transition duration-300">
-                            YouTube
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Lista de Canciones Interactivas y Letras -->
-                <div class="lg:col-span-7 bg-zinc-950/80 border border-crimson/15 p-6 md:p-8 space-y-6">
-                    <h4 class="font-metal text-2xl text-crimson-glow">Estructuras del Abismo</h4>
-
-                    <!-- Tracklist -->
-                    <div class="space-y-2">
-                        <!-- Track 1 -->
-                        <div onclick="selectTrack(1)" id="track-1"
-                            class="track-row flex items-center justify-between p-3 bg-crimson-dark/10 border border-crimson/20 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">01</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-white">
-                                        Artefacto Obsoleto
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">02:07</span>
-                        </div>
-                        <!-- Track 2 -->
-                        <div onclick="selectTrack(2)" id="track-2"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">02</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Metal Head
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:50</span>
-                        </div>
-                        <!-- Track 3 -->
-                        <div onclick="selectTrack(3)" id="track-3"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">03</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Tombo
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">02:50</span>
-                        </div>
-                        <!-- Track 4 -->
-                        <div onclick="selectTrack(4)" id="track-4"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">04</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Culpa Y Dolor
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">04:13</span>
-                        </div>
-                        <div onclick="selectTrack(5)" id="track-5"
-                            class="track-row flex items-center justify-between p-3 bg-crimson-dark/10 border border-crimson/20 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-crimson-glow">05</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-white">
-                                        Catarsis
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:53</span>
-                        </div>
-                        <!-- Track 2 -->
-                        <div onclick="selectTrack(6)" id="track-6"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">06</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Jacko
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">02:54</span>
-                        </div>
-                        <!-- Track 3 -->
-                        <div onclick="selectTrack(7)" id="track-7"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">07</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Cerdox
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:10</span>
-                        </div>
-                        <!-- Track 4 -->
-                        <div onclick="selectTrack(8)" id="track-8"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-crimson-glow">08</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        La purga
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:49</span>
-                        </div>
-                        <!-- Track 3 -->
-                        <div onclick="selectTrack(9)" id="track-9"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">09</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        Bruja Maniaca
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Black Death
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:27</span>
-                        </div>
-                        <!-- Track 4 -->
-                        <div onclick="selectTrack(10)" id="track-10"
-                            class="track-row flex items-center justify-between p-3 bg-transparent border border-zinc-900 hover:border-crimson-glow cursor-pointer transition">
-                            <div class="flex items-center gap-4">
-                                <span class="font-metal text-xl text-steel">10</span>
-                                <div>
-                                    <p class="font-bold text-sm tracking-wider uppercase text-bone">
-                                        RIP
-                                    </p>
-                                    <p class="text-[10px] text-steel uppercase tracking-widest">
-                                        Thrash Black
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="text-xs text-steel font-bold">03:40</span>
+                    <div class="relative group overflow-hidden solid-card border-l-4 border-l-crimson">
+                        <div class="w-full h-72 bg-[#141216] flex flex-col items-center justify-center p-6 text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-sulfur/80 mb-3" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                            </svg>
+                            <h3 class="font-metal text-2xl text-bone">CIELO ROJO E INVERSIÓN</h3>
+                            <p class="text-xs text-sulfur uppercase mt-2 tracking-wider leading-relaxed">
+                                Nuestra atmósfera visual está inspirada en horizontes sangrientos, nubes de azufre y la
+                                sensación inminente de que todo puede terminar.
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Lyric Display Box -->
-                    <div class="border-t border-zinc-900 pt-6">
-                        <h5 class="text-xs font-bold uppercase tracking-widest text-crimson-glow mb-3">Manifesto del
-                            Grito (Letras)</h5>
-                        <div class="bg-black/50 p-4 border border-zinc-900 h-44 overflow-y-auto rounded text-sm text-bone leading-relaxed font-mono"
-                            id="lyrics-content">
-                            <!-- Letras cargadas dinámicamente -->
-                            Selecciona una pista arriba para revelar los fragmentos del caos.
+                    <div class="relative group overflow-hidden solid-card">
+                        <img src="ritual.jpeg" alt="Sesión Fotográfica"
+                            class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-105 filter hue-rotate-15">
+                        <div
+                            class="absolute inset-0 bg-void/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                            <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Sesión Oficial</span>
+                            <h3 class="text-lg font-bold uppercase text-white mt-1">La Fuerza del Pogo</h3>
+                            <p class="text-xs text-bone mt-1">Representación física de lo inevitable.</p>
                         </div>
                     </div>
                 </div>
+
+                <div class="section-outro mt-20" data-next="tour" data-next-label="Fechas"></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECCIÓN 2: GALERÍA VISUAL (Prioridad 2) -->
-    <section id="galeria" class="relative py-24 px-4 bg-void border-t border-crimson/20 z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-metal text-5xl md:text-6xl text-white tracking-wider">VISIONES DEL COLAPSO</h2>
-                <div class="w-24 h-1 bg-crimson mx-auto mt-4"></div>
-                <p class="text-steel text-xs tracking-widest uppercase mt-2">Pruebas fotográficas del fin de los
-                    tiempos</p>
+        <!-- VISTA 3: FECHAS -->
+        <section id="tour" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-steel border-b border-[#262329] py-12 px-4 text-center">
+                <h2 class="font-metal text-5xl md:text-6xl text-bone text-glow tracking-wider">FECHAS</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+                <p class="text-steel text-xs tracking-widest uppercase mt-2">Bogotá, el 20 de abril. Usaquén no se
+                    salva.</p>
             </div>
 
-            <!-- Grid de Galería de Horror Cósmico -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Foto 1 -->
-                <div class="relative group overflow-hidden border border-zinc-800 hover:border-crimson/50 transition">
-                    <img src="concierto.jpg" alt="Concierto Turbulentus"
-                        class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-105 filter grayscale hover:grayscale-0">
-                    <div
-                        class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
-                        <span class="text-xs text-crimson-glow uppercase tracking-widest font-bold">Live en
-                            Bogotá</span>
-                        <h3 class="text-lg font-bold uppercase mt-1">Devastación del Círculo</h3>
-                        <p class="text-xs text-bone mt-1">Ritual en vivo.</p>
-                    </div>
-                </div>
-                <!-- Foto 2 -->
-                <div class="relative group overflow-hidden border border-zinc-800 hover:border-crimson/50 transition">
-                    <div
-                        class="w-full h-64 bg-zinc-950 flex flex-col items-center justify-center p-6 text-center border-l-4 border-crimson">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-crimson/60 mb-3" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                        </svg>
-                        <h3 class="font-metal text-xl text-white">CIELO ROJO E INVERSIÓN</h3>
-                        <p class="text-xs text-sulfur uppercase mt-1">Nuestra atmósfera visual está inspirada en
-                            horizontes sangrientos, nubes de azufre y la sensación inminente de que todo puede terminar.
-                        </p>
-                    </div>
-                </div>
-                <!-- Foto 3 -->
-                <div class="relative group overflow-hidden border border-zinc-800 hover:border-crimson/50 transition">
-                    <img src="ritual.jpeg" alt="Sesión Fotográfica"
-                        class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-105 filter hue-rotate-15">
-                    <div
-                        class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
-                        <span class="text-xs text-crimson-glow uppercase tracking-widest font-bold">Sesión
-                            Oficial</span>
-                        <h3 class="text-lg font-bold uppercase mt-1">Cultores del Torbellino</h3>
-                        <p class="text-xs text-bone mt-1">Representación física de las fuerzas de la nada.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 3: TOUR / CONCIERTOS (Prioridad 3) -->
-    <section id="tour" class="relative py-24 px-4 bg-zinc-950/90 border-t border-crimson/20 z-10">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-metal text-5xl md:text-6xl text-white tracking-wider">RITUALES DE DESTRUCCIÓN</h2>
-                <div class="w-24 h-1 bg-crimson mx-auto mt-4"></div>
-                <p class="text-steel text-xs tracking-widest uppercase mt-2">Próximas fechas de asalto auditivo</p>
-            </div>
-
-            <!-- Tabla de Conciertos -->
-            <div class="space-y-4">
-
-                <!-- Fecha 2 -->
-                <div
-                    class="flex flex-col md:flex-row items-center justify-between p-6 bg-black/50 border border-zinc-900 hover:border-crimson/30 transition gap-6">
+            <div class="max-w-5xl mx-auto px-4 pt-12 space-y-4">
+                <div class="flex flex-col md:flex-row items-center justify-between p-6 solid-card gap-6">
                     <div class="flex items-center gap-6">
-                        <div class="text-center border-r border-crimson/30 pr-6">
-                            <p class="font-metal text-3xl text-crimson-glow">20</p>
-                            <p class="text-xs text-sulfur uppercase tracking-widest">ABR / 2024</p>
+                        <div class="text-center border-r border-crimson/40 pr-6 min-w-[96px]">
+                            <p class="font-metal text-4xl text-sulfur leading-none">20</p>
+                            <p class="text-xs text-steel uppercase tracking-widest mt-1">ABR / 2024</p>
                         </div>
                         <div>
                             <span
                                 class="text-[10px] bg-crimson text-white px-2 py-0.5 uppercase tracking-widest font-bold">Bogotá</span>
-                            <h3 class="text-lg font-bold uppercase text-white mt-1">USAQUÉN SONIDOS EXTREMOS</h3>
-                            <p class="text-xs text-steel">A fuego Centro Cultural Calle 120a 6 - 23</p>
-                        </div>
-                    </div>
-                    <a href="#contacto" disabled
-                        class="w-full md:w-auto px-6 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition text-center">
-                        Reservar Entrada
-                    </a>
-                </div>
-
-                <!-- Fecha 3 -->
-                <div
-                    class="flex flex-col md:flex-row items-center justify-between p-6 bg-black/50 border border-zinc-900 hover:border-crimson/30 transition gap-6">
-                    <div class="flex items-center gap-6">
-                        <div class="text-center border-r border-crimson/30 pr-6">
-                            <p class="font-metal text-3xl text-crimson-glow">24</p>
-                            <p class="text-xs text-sulfur uppercase tracking-widest">FEB / 2024</p>
-                        </div>
-                        <div>
-                            <span
-                                class="text-[10px] bg-zinc-800 text-bone px-2 py-0.5 uppercase tracking-widest font-bold">BOGOTÁ</span>
-                            <h3 class="text-lg font-bold uppercase text-white mt-1">DE REGRESO A CLASES</h3>
-                            <p class="text-xs text-steel">Experimental Bar, Plaza de las Américas</p>
+                            <h3 class="text-xl font-bold uppercase text-bone tracking-wide mt-1">USAQUÉN SONIDOS
+                                EXTREMOS</h3>
+                            <p class="text-xs text-steel tracking-wider">A fuego Centro Cultural • Calle 120a #6-23</p>
                         </div>
                     </div>
                     <a href="#contacto"
                         class="w-full md:w-auto px-6 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition text-center">
-                        Reservar Entrada
+                        Asegurar mi entrada
                     </a>
                 </div>
 
-                <!-- Fecha 1 -->
-                <div
-                    class="flex flex-col md:flex-row items-center justify-between p-6 bg-black/50 border border-zinc-900 hover:border-crimson/30 transition gap-6">
+                <div class="flex flex-col md:flex-row items-center justify-between p-6 solid-card gap-6">
                     <div class="flex items-center gap-6">
-                        <div class="text-center border-r border-crimson/30 pr-6">
-                            <p class="font-metal text-3xl text-crimson-glow">09</p>
-                            <p class="text-xs text-sulfur uppercase tracking-widest">DIC / 2023</p>
+                        <div class="text-center border-r border-crimson/40 pr-6 min-w-[96px]">
+                            <p class="font-metal text-4xl text-sulfur leading-none">24</p>
+                            <p class="text-xs text-steel uppercase tracking-widest mt-1">FEB / 2024</p>
                         </div>
                         <div>
                             <span
-                                class="text-[10px] bg-zinc-800 text-bone px-2 py-0.5 uppercase tracking-widest font-bold">BOGOTÁ</span>
-                            <h3 class="text-lg font-bold uppercase text-white mt-1">SNOWMETALFEST 3</h3>
-                            <p class="text-xs text-steel">Alcaldía local de Kennedy</p>
+                                class="text-[10px] bg-crimson text-white px-2 py-0.5 uppercase tracking-widest font-bold">Bogotá</span>
+                            <h3 class="text-xl font-bold uppercase text-bone tracking-wide mt-1">DE REGRESO A CLASES
+                            </h3>
+                            <p class="text-xs text-steel tracking-wider">Experimental Bar • Plaza de las Américas</p>
                         </div>
                     </div>
-                    <a href="#contacto"
-                        class="w-full md:w-auto px-6 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition text-center">
-                        Reservar Entrada
-                    </a>
+                    <span aria-disabled="true"
+                        class="w-full md:w-auto px-6 py-2.5 bg-[#1a181e] text-steel/60 text-xs uppercase tracking-widest font-bold border border-[#262329] text-center cursor-not-allowed select-none opacity-65">
+                        Concierto finalizado
+                    </span>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between p-6 solid-card gap-6">
+                    <div class="flex items-center gap-6">
+                        <div class="text-center border-r border-crimson/40 pr-6 min-w-[96px]">
+                            <p class="font-metal text-4xl text-sulfur leading-none">09</p>
+                            <p class="text-xs text-steel uppercase tracking-widest mt-1">DIC / 2023</p>
+                        </div>
+                        <div>
+                            <span
+                                class="text-[10px] bg-crimson text-white px-2 py-0.5 uppercase tracking-widest font-bold">Bogotá</span>
+                            <h3 class="text-xl font-bold uppercase text-bone tracking-wide mt-1">SNOWMETALFEST 3</h3>
+                            <p class="text-xs text-steel tracking-wider">Alcaldía local de Kennedy</p>
+                        </div>
+                    </div>
+                    <span aria-disabled="true"
+                        class="w-full md:w-auto px-6 py-2.5 bg-[#1a181e] text-steel/60 text-xs uppercase tracking-widest font-bold border border-[#262329] text-center cursor-not-allowed select-none opacity-65">
+                        Concierto finalizado
+                    </span>
                 </div>
 
             </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 4: BIOGRAFÍA / CULTORES (Prioridad 4) -->
-    <section id="bio" class="relative py-24 px-4 bg-void border-t border-crimson/20 z-10">
-        <div class="max-w-5xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-                <!-- Columna Bio Texto -->
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="font-horror text-2xl text-crimson-glow tracking-widest uppercase">EL ORIGEN DEL
-                        CAOS</span>
-                    <h2 class="font-metal text-5xl text-white tracking-wider leading-none">BIOGRAFÍA: TURBULENTUS</h2>
-                    <div class="w-20 h-1 bg-crimson"></div>
-
-                    <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
-                        En el año 2017 la agrupación TURBULENTUS, denominada Death Experimental, inició en la ciudad de
-                        Bogotá DC, con Jeisson Saldaña como Baterista y Nicolás Díaz como Guitarrista y Marco Cortés
-                        como actual Vocalista desde el año 2019.
-                    </p>
-                    <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
-                        Fusionamos la velocidad aplastante del THRASH, la atmósfera fría del BLACK y la densidad
-                        inamovible de un DEATH clásico. Nuestra propuesta de voz es profunda y oscura
-                    </p>
-                    <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
-                        Influenciados por bandas como Napalm Death, Death, Toxic Holocaust, Dethklok, Crisix y DRI,
-                        implementamos una combinación de Riffs pesados, ritmos contundentes y letras agresivas con una
-                        llamativa puesta en escena.
-                    </p>
-                    <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
-                        Con más de más de 7 años en circulación, el repertorio tiene una duración aproximada de 50
-                        minutos con 10 temas, de los cuales los insignia son Catarsis y la Purga, Álbum en Grabación…
-                    </p>
-                    <div class="border-l-4 border-crimson pl-4 py-2 italic text-sulfur text-sm">
-                        "Amor Fati, Carpe Diem, Memento Mori. En la turbulencia, encontramos la verdad."
-                    </div>
-                </div>
-
-                <!-- Columna Integrantes -->
-                <div class="lg:col-span-5 space-y-4">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-crimson-glow mb-4">Los Cultores del
-                        Abismo</h3>
-
-                    <!-- Integrante 2 -->
-                    <div class="flex items-center gap-4 p-4 bg-zinc-950 border border-zinc-900">
-                        <div
-                            class="h-12 w-12 bg-crimson/30 flex items-center justify-center font-metal text-2xl text-white border border-crimson/60">
-                            <img src="t.jpeg" alt="Turbulentus Icono">
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm tracking-widest uppercase text-white">Guitarras y Grabación
-                            </h4>
-                            <p class="text-xs text-steel uppercase tracking-widest">Nicolás Díaz @diaz24x7</p>
-                        </div>
-                    </div>
-                    <!-- Integrante 3 -->
-                    <div class="flex items-center gap-4 p-4 bg-zinc-950 border border-zinc-900">
-                        <div
-                            class="h-12 w-12 bg-crimson/30 flex items-center justify-center font-metal text-2xl text-white border border-crimson/60">
-                            <img src="t.jpeg" alt="Turbulentus Icono">
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm tracking-widest uppercase text-white">Batería</h4>
-                            <p class="text-xs text-steel uppercase tracking-widest">Jeisson Saldaña
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Integrante 1 -->
-                    <div class="flex items-center gap-4 p-4 bg-zinc-950 border border-zinc-900">
-                        <div
-                            class="h-12 w-12 bg-crimson/30 flex items-center justify-center font-metal text-2xl text-white border border-crimson/60">
-                            <img src="t.jpeg" alt="Turbulentus Icono">
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm tracking-widest uppercase text-white">Voz</h4>
-                            <p class="text-xs text-steel uppercase tracking-widest">Marcos Cortéz</p>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="section-outro mt-20" data-next="bio" data-next-label="Bio"></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECCIÓN 5: TIENDA DE MERCANCÍA (HORDAS SHOP) -->
-    <section id="tienda" class="relative py-24 px-4 bg-zinc-950 border-t border-crimson/20 z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-metal text-5xl md:text-6xl text-white tracking-wider">TIENDA</h2>
-                <div class="w-24 h-1 bg-crimson mx-auto mt-4"></div>
-                <p class="text-steel text-xs tracking-widest uppercase mt-2">Merch oficial
+        <!-- VISTA 4: BIO -->
+        <section id="bio" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-sulfur border-b border-[#262329] py-12 px-4 text-center">
+                <span
+                    class="font-horror text-2xl md:text-3xl text-sulfur text-glow-sulfur tracking-widest uppercase">BOGOTÁ
+                    • DESDE 2017</span>
+                <h2 class="font-metal text-5xl md:text-6xl text-bone tracking-wider mt-1">BIOGRAFÍA</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 pt-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-7 solid-card p-6 md:p-8 space-y-5">
+                        <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
+                            TURBULENTUS nace en Bogotá D.C. en 2017. Death experimental con Jeisson Saldaña en batería,
+                            Nicolás Díaz en guitarra y Marcos Cortéz en voz desde 2019.
+                        </p>
+                        <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
+                            Velocidad aplastante de thrash, atmósfera fría de black y densidad inamovible de death
+                            clásico. Voz profunda, riffs secos y repertorio de 50 minutos sin relleno.
+                        </p>
+                        <p class="text-bone text-sm md:text-base leading-relaxed tracking-wider">
+                            Influenciados por Napalm Death, Death, Toxic Holocaust, Dethklok, Crisix y D.R.I.,
+                            actualmente en grabación de nuestro álbum debut <span
+                                class="text-sulfur font-bold">Catarsis</span> (10 temas).
+                        </p>
+                        <div
+                            class="border-l-4 border-crimson bg-void pl-4 pr-4 py-3 italic text-sulfur text-sm tracking-wide">
+                            "Ante el colapso, todos somos la turbulencia."
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-sulfur mb-2">Alineación</h3>
+
+                        <div class="flex items-center gap-4 p-4 solid-card">
+                            <div
+                                class="h-12 w-12 bg-crimson/25 flex items-center justify-center border border-crimson/60 overflow-hidden shrink-0">
+                                <img src="t.jpeg" alt="Turbulentus Icono" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm tracking-widest uppercase text-bone">Guitarras y grabación
+                                </h4>
+                                <p class="text-xs text-steel uppercase tracking-widest">Nicolás Díaz
+                                    <a href="https://diaz24x7.github.io/CV/"
+                                        class="text-bone hover:text-sulfur transition">@diaz24x7</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 solid-card">
+                            <div
+                                class="h-12 w-12 bg-crimson/25 flex items-center justify-center border border-crimson/60 overflow-hidden shrink-0">
+                                <img src="t.jpeg" alt="Turbulentus Icono" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm tracking-widest uppercase text-bone">Batería</h4>
+                                <p class="text-xs text-steel uppercase tracking-widest">Jeisson Saldaña</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 solid-card">
+                            <div
+                                class="h-12 w-12 bg-crimson/25 flex items-center justify-center border border-crimson/60 overflow-hidden shrink-0">
+                                <img src="t.jpeg" alt="Turbulentus Icono" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm tracking-widest uppercase text-bone">Voz</h4>
+                                <p class="text-xs text-steel uppercase tracking-widest">Marcos Cortéz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-outro mt-20" data-next="tienda" data-next-label="Tienda"></div>
+            </div>
+        </section>
+
+        <!-- VISTA 5: TIENDA -->
+        <section id="tienda" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-crimson border-b border-crimson/25 py-12 px-4 text-center">
+                <h2 class="font-metal text-5xl md:text-6xl text-bone text-glow tracking-wider">TIENDA</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+                <p class="text-steel text-xs tracking-widest uppercase mt-2">Tiembla la tierra.
+                    Asegura tu pieza antes de que desaparezca.</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 pt-10">
+                <div class="mb-10 rounded-lg overflow-hidden border border-crimson/35 border-glow">
+                    <img src="banner.jpeg" alt="Banner Tienda Turbulentus" class="w-full h-auto object-cover">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="solid-card p-4 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="relative group overflow-hidden bg-void p-6 flex justify-center items-center h-64 border border-[#262329]">
+                                <img src="jersey.jpeg" alt="Jersey Turbulentus"
+                                    class="max-h-full w-auto object-contain transition duration-500 group-hover:scale-105">
+                                <span
+                                    class="absolute top-2 right-2 bg-crimson text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">EDICIÓN
+                                    LIMITADA</span>
+                            </div>
+                            <h3 class="font-bold tracking-widest uppercase text-bone mt-4 text-base">Jersey TURBULENTUS
+                            </h3>
+                            <p class="text-xs text-steel uppercase">Bordado en algodón pesado</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-[#262329]">
+                            <span class="text-sulfur font-bold text-lg font-mono">$180.000 COP</span>
+                            <button onclick="addToCart('Jersey TURBULENTUS', 180000)"
+                                class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">Reclamar
+                                pieza</button>
+                        </div>
+                    </div>
+
+                    <div class="solid-card p-4 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="relative group overflow-hidden bg-void p-6 flex justify-center items-center h-64 border border-[#262329]">
+                                <img src="Vinilo.jpeg" alt="Vinilo CATARSIS"
+                                    class="max-h-full w-auto object-contain transition duration-500 group-hover:scale-105">
+                                <span
+                                    class="absolute top-2 right-2 bg-crimson text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">PRENSAJE
+                                    LIMITADO</span>
+                            </div>
+                            <h3 class="font-bold tracking-widest uppercase text-bone mt-4 text-base">Vinilo "CATARSIS"
+                            </h3>
+                            <p class="text-xs text-steel uppercase">12" rojo translúcido con salpicaduras negras</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-[#262329]">
+                            <span class="text-sulfur font-bold text-lg font-mono">$200.000 COP</span>
+                            <button onclick="addToCart('Vinilo CATARSIS', 200000)"
+                                class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">Reclamar
+                                pieza</button>
+                        </div>
+                    </div>
+
+                    <div class="solid-card p-4 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="relative group overflow-hidden bg-void p-6 flex justify-center items-center h-64 border border-[#262329]">
+                                <img src="discos.jpeg" alt="CD CATARSIS"
+                                    class="max-h-full w-auto object-contain transition duration-500 group-hover:scale-105">
+                            </div>
+                            <h3 class="font-bold tracking-widest uppercase text-bone mt-4 text-base">CD CATARSIS</h3>
+                            <p class="text-xs text-steel uppercase">Edición física</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-[#262329]">
+                            <span class="text-sulfur font-bold text-lg font-mono">$50.000 COP</span>
+                            <button onclick="addToCart('CD CATARSIS', 50000)"
+                                class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">Reclamar
+                                pieza</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-outro mt-20" data-next="contacto" data-next-label="Booking"></div>
+            </div>
+        </section>
+
+        <!-- VISTA 6: BOOKING & CONTACTO -->
+        <section id="contacto" class="page-view hidden min-h-[calc(100vh-4rem)] bg-void pb-20">
+            <div class="view-header-steel border-b border-[#262329] py-12 px-4 text-center">
+                <h2 class="font-metal text-5xl md:text-6xl text-bone text-glow tracking-wider">BOOKING & CONTACTO</h2>
+                <div class="w-24 h-0.5 bg-crimson mx-auto mt-3"></div>
+                <p class="text-steel text-xs tracking-widest uppercase mt-2">Colombia y Cono Sur • Rider y audio listos
                 </p>
             </div>
 
-            <div class="mb-10 rounded-3xl overflow-hidden border border-zinc-900">
-                <img src="banner.jpeg" alt="Banner Tienda Turbulentus" class="w-full h-auto object-cover">
-            </div>
-
-            <!-- Productos -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Producto 1 -->
-                <div class="bg-black border border-zinc-900 p-4 space-y-4 flex flex-col justify-between">
-                    <div>
-                        <div
-                            class="relative group overflow-hidden bg-zinc-950 p-6 flex justify-center items-center h-64 border border-zinc-900">
-                            <!-- SVG que representa la camiseta brutal de la banda -->
-                            <img src="jersey.jpeg" alt="Jersey Turbulentus">
-                            <span
-                                class="absolute top-2 right-2 bg-crimson text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">
-                                EDICIÓN LIMITADA</span>
-                        </div>
-                        <h3 class="font-bold tracking-widest uppercase text-white mt-4 text-base">JERSEY TURBULENTUS
-                        </h3>
-                        <p class="text-xs text-steel uppercase">Bordado Premium en Algodón Pesado
+            <div class="max-w-4xl mx-auto px-4 pt-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                    <div class="solid-card p-6 space-y-6">
+                        <h3 class="font-metal text-2xl text-sulfur tracking-widest">Contacto directo</h3>
+                        <p class="text-bone text-sm leading-relaxed">
+                            Disponibilidad abierta para fechas en Colombia y Cono Sur; rider técnico y audio de
+                            referencia listos para promotoras, festivales y prensa.
                         </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-zinc-900">
-                        <span class="text-sulfur font-bold text-lg font-mono">$180.000 COP</span>
-                        <button onclick="addToCart('Jersey TURBULENTUS', 180000)"
-                            class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
-                            Añadir al Culto
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Producto 2 -->
-                <div class="bg-black border border-zinc-900 p-4 space-y-4 flex flex-col justify-between">
-                    <div>
-                        <div
-                            class="relative group overflow-hidden bg-zinc-950 p-6 flex justify-center items-center h-64 border border-zinc-900">
-                            <!-- SVG que representa el Vinilo de la banda -->
-                            <img src="Vinilo.jpeg" alt="Vinilo CATARSIS">
-                            <span
-                                class="absolute top-2 right-2 bg-crimson text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">EDICIÓN
-                                LIMITADA</span>
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sulfur font-bold">Booking:</span>
+                                <a href="mailto:turbulentusband@gmail.com"
+                                    class="text-bone hover:text-sulfur transition font-mono">turbulentusband@gmail.com</a>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-sulfur font-bold">WhatsApp:</span>
+                                <a href="https://wa.me/573142165722"
+                                    class="text-bone hover:text-sulfur transition font-mono">+57 314 216 5722</a>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-sulfur font-bold">Base:</span>
+                                <span class="text-steel">Bogotá, Colombia</span>
+                            </div>
                         </div>
-                        <h3 class="font-bold tracking-widest uppercase text-white mt-4 text-base">Vinilo
-                            "CATARSIS"</h3>
-                        <p class="text-xs text-steel uppercase">Vinilo de 12" Rojo Translúcido con Salpicaduras
-                            Negras</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-zinc-900">
-                        <span class="text-sulfur font-bold text-lg font-mono">$200.000 COP</span>
-                        <button onclick="addToCart('Vinilo CATARSIS', 200000)"
-                            class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
-                            Añadir al Culto
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Producto 3 -->
-                <div class="bg-black border border-zinc-900 p-4 space-y-4 flex flex-col justify-between">
-                    <div>
-                        <div
-                            class="relative group overflow-hidden bg-zinc-950 p-6 flex justify-center items-center h-64 border border-zinc-900">
-                            <!-- SVG que representa el CD Digipack -->
-                            <img src="discos.jpeg" alt="Jersey Turbulentus">
-                        </div>
-                        <h3 class="font-bold tracking-widest uppercase text-white mt-4 text-base">
-                            CD CATARSIS
-                        </h3>
-                        <p class="text-xs text-steel uppercase">Edición de Lujo
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-zinc-900">
-                        <span class="text-sulfur font-bold text-lg font-mono">$50.000 COP</span>
-                        <button onclick="addToCart('CD CATARSIS', 50000)"
-                            class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
-                            Añadir al Culto
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 6: CONTACTO & RESERVAS / BOOKING -->
-    <section id="contacto" class="relative py-24 px-4 bg-void border-t border-crimson/20 z-10">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-metal text-5xl md:text-6xl text-white tracking-wider">BOOKING & CONTACTO</h2>
-                <div class="w-24 h-1 bg-crimson mx-auto mt-4"></div>
-                <p class="text-steel text-xs tracking-widest uppercase mt-2">Canaliza tus intenciones hacia nosotros
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-
-                <!-- Info de Contacto Rápida -->
-                <div class="bg-zinc-950/80 p-6 border border-crimson/20 space-y-6">
-                    <h3 class="font-metal text-2xl text-crimson-glow tracking-widest">Contacto Directo</h3>
-                    <p class="text-bone text-sm leading-relaxed">
-                        ¿Quieres llevar la turbulencia a tu festival, concierto, o bar en
-                        cualquier parte de Colombia o el mundo? Contáctanos de inmediato.
-                    </p>
-
-                    <div class="space-y-4 pt-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-crimson-glow font-bold">Booking:</span>
-                            <a href="mailto:turbulentusband@gmail.com"
-                                class="text-bone hover:text-crimson-glow transition font-mono">turbulentusband@gmail.com</a>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-crimson-glow font-bold">Teléfono/WhatsApp:</span>
+                        <div class="pt-6 border-t border-[#262329] flex items-center gap-4">
                             <a href="https://wa.me/573142165722"
-                                class="text-bone hover:text-crimson-glow transition font-mono">+57 314 216 5722</a>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-crimson-glow font-bold">Ubicación:</span>
-                            <span class="text-steel">Bogotá / Colombia</span>
+                                class="px-4 py-2 bg-green-950/40 hover:bg-green-900/60 border border-green-800 text-xs uppercase tracking-widest transition">WhatsApp</a>
+                            <a href="mailto:turbulentusband@gmail.com"
+                                class="px-4 py-2 bg-void hover:bg-crimson/25 border border-[#262329] text-xs uppercase tracking-widest transition">Correo</a>
                         </div>
                     </div>
 
-                    <!-- Enlaces Rápidos Redes / Streaming -->
-                    <div class="pt-6 border-t border-zinc-900 flex items-center gap-4 justify-center md:justify-start">
-                        <a href="https://wa.me/573142165722"
-                            class="px-4 py-2 bg-green-950/30 hover:bg-green-900/60 border border-green-800 text-xs uppercase tracking-widest transition flex items-center gap-2">
-                            WhatsApp Directo
-                        </a>
-                        <a href="mailto:turbulentusband@gmail.com"
-                            class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs uppercase tracking-widest transition">
-                            Enviar Correo
-                        </a>
-                    </div>
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="solid-card p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-steel mb-1">Nombre o
+                                promotora</label>
+                            <input type="text" required
+                                class="w-full bg-void border border-[#262329] focus:border-crimson-glow p-3 text-bone text-sm outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-steel mb-1">Correo
+                                electrónico</label>
+                            <input type="email" required
+                                class="w-full bg-void border border-[#262329] focus:border-crimson-glow p-3 text-bone text-sm outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-steel mb-1">Asunto</label>
+                            <select
+                                class="w-full bg-void border border-[#262329] focus:border-crimson-glow p-3 text-bone text-sm outline-none transition">
+                                <option value="Booking / Fecha">Booking / Fecha</option>
+                                <option value="Prensa / Entrevista">Prensa / Entrevista</option>
+                                <option value="Tienda / Pedido">Tienda / Pedido</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-steel mb-1">Mensaje</label>
+                            <textarea rows="4" required
+                                class="w-full bg-void border border-[#262329] focus:border-crimson-glow p-3 text-bone text-sm outline-none transition"
+                                placeholder="Ciudad, fecha y detalles del evento..."></textarea>
+                        </div>
+                        <button type="submit" disabled
+                            class="w-full py-3 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition opacity-60 cursor-not-allowed">
+                            Enviar mensaje
+                        </button>
+                        <div id="contact-success"
+                            class="hidden p-3 bg-crimson-dark/40 border border-crimson/50 text-xs uppercase text-center tracking-wider text-white">
+                            Mensaje enviado. Te responderemos pronto.
+                        </div>
+                    </form>
                 </div>
 
-                <!-- Formulario Interactivo -->
-                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs uppercase tracking-widest text-steel mb-1">Nombre o
-                            Promotora</label>
-                        <input type="text" required
-                            class="w-full bg-black border border-zinc-800 focus:border-crimson-glow p-3 text-white text-sm outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-widest text-steel mb-1">Correo
-                            Electrónico</label>
-                        <input type="email" required
-                            class="w-full bg-black border border-zinc-800 focus:border-crimson-glow p-3 text-white text-sm outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-widest text-steel mb-1">Asunto</label>
-                        <select
-                            class="w-full bg-black border border-zinc-800 focus:border-crimson-glow p-3 text-white text-sm outline-none transition">
-                            <option value="Booking / Concierto">Booking / Contratación de Show</option>
-                            <option value="Prensa / Entrevista">Prensa / Entrevista</option>
-                            <option value="Duda sobre Tienda">Duda sobre la Tienda</option>
-                            <option value="Otro">Otro Asunto Caótico</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-widest text-steel mb-1">Mensaje</label>
-                        <textarea rows="4" required
-                            class="w-full bg-black border border-zinc-800 focus:border-crimson-glow p-3 text-white text-sm outline-none transition"
-                            placeholder="Describe los detalles del ritual..."></textarea>
-                    </div>
-                    <button type="submit" disabled
-                        class="w-full py-3 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition shadow-lg hover:shadow-red-950/40">
-                        Enviar Transmisión
-                    </button>
-                    <!-- Success Message Box -->
-                    <div id="contact-success"
-                        class="hidden p-3 bg-crimson-dark/40 border border-crimson/50 text-xs uppercase text-center tracking-wider text-white">
-                        ¡Mensaje transmitido con éxito al abismo! Te responderemos pronto.
-                    </div>
-                </form>
-
+                <div class="section-outro mt-20" data-next="inicio" data-next-label="Inicio"></div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    </main>
 
     <!-- FOOTER -->
-    <footer class="bg-black py-12 border-t border-zinc-900 z-10 relative">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-6">
-            <h3 class="font-metal text-3xl text-crimson-glow text-glow tracking-widest">TURBULENTUS</h3>
+    <footer class="bg-[#080709] py-8 border-t border-[#262329] z-10 relative">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
             <p class="text-xs text-steel uppercase tracking-widest leading-relaxed">
-                Voz Profunda • Ritmos Pesados
-                <br>
-                TURBULENTUS BAND DEATH EXPERIMENTAL. Bogotá, Colombia.
-                <br>
-                © 2026 <a href="https://diaz24x7.github.io/CV/">@diaz24x7</a>
-            </p>
-            <div class="w-16 h-0.5 bg-crimson/30 mx-auto"></div>
-            <p class="text-[10px] text-sulfur tracking-wider font-mono">
-                "Nada permanece, todo colapsa. La turbulencia es eterna."
+                TURBULENTUS • Bogotá, Colombia • © 2026
+                <a href="https://diaz24x7.github.io/CV/" class="text-bone hover:text-sulfur transition">@diaz24x7</a>
             </p>
         </div>
     </footer>
 
-    <!-- CARRITO DE COMPRAS / PANEL LATERAL -->
+    <!-- PANEL LATERAL: TU PEDIDO -->
     <div id="cart-drawer"
-        class="fixed inset-y-0 right-0 w-full max-w-md bg-void border-l border-crimson/30 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
-        <div class="p-6 border-b border-crimson/20 flex items-center justify-between">
-            <h3 class="font-metal text-2xl text-white tracking-wider">Cofre de Adquisiciones</h3>
-            <button onclick="toggleCart()" class="p-2 text-steel hover:text-crimson-glow transition">
+        class="fixed inset-y-0 right-0 w-full max-w-md bg-[#111014] border-l border-crimson/40 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <div class="p-6 border-b border-[#262329] flex items-center justify-between">
+            <h3 class="font-metal text-2xl text-bone tracking-wider">Tu pedido</h3>
+            <button onclick="toggleCart()" data-no-random-audio="true"
+                class="p-2 text-steel hover:text-sulfur transition" aria-label="Cerrar pedido">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -851,26 +823,105 @@
         </div>
 
         <div id="cart-items" class="p-6 flex-1 overflow-y-auto space-y-4">
-            <!-- Items de Carrito Dinámicos -->
-            <p class="text-steel text-center text-sm py-8 uppercase tracking-widest">El cofre está vacío
-                temporalmente.</p>
+            <p class="text-steel text-center text-sm py-8 uppercase tracking-widest">No hay artículos en tu pedido.</p>
         </div>
 
-        <div class="p-6 border-t border-crimson/20 bg-black/60 space-y-4">
+        <div class="p-6 border-t border-[#262329] bg-void space-y-4">
             <div class="flex items-center justify-between font-bold text-sm tracking-widest uppercase">
-                <span class="text-steel">Total Sacrificio:</span>
+                <span class="text-steel">Total:</span>
                 <span id="cart-total" class="text-sulfur font-mono text-lg">$0 COP</span>
             </div>
             <button onclick="checkout()"
                 class="w-full py-3 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
-                Consolidar Transacción (WhatsApp)
+                Finalizar pedido por WhatsApp
             </button>
         </div>
     </div>
 
     <!-- SCRIPTS INTERACTIVOS -->
     <script>
-        // 1. Partículas del Fondo (Ceniza, Nubes, Embers)
+        // 0. ENRUTAMIENTO SPA POR HASH + BLOQUES DE CIERRE DE VISTA
+        const views = Array.from(document.querySelectorAll('.page-view')).map(el => el.id);
+
+        function hydrateSectionOutros() {
+            document.querySelectorAll('.section-outro').forEach(outro => {
+                const nextId = outro.dataset.next || 'inicio';
+                const nextLabel = outro.dataset.nextLabel || 'Inicio';
+
+                outro.innerHTML = `
+                    <div class="solid-card border-crimson/35 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-[10px] uppercase tracking-widest text-sulfur font-bold">SIGUIENTE FASE</span>
+                            <p class="text-xs md:text-sm uppercase tracking-widest text-bone">
+                                EL CÍRCULO SIGUE GIRANDO.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                            <button type="button" onclick="openNavigationFromOutro()" data-no-random-audio="true"
+                                class="flex-1 sm:flex-initial px-4 py-2.5 bg-void hover:bg-[#1a181e] text-bone text-xs uppercase tracking-widest font-bold border border-[#32303a] hover:border-sulfur transition">
+                                Abrir menú
+                            </button>
+                            <a href="#${nextId}"
+                                class="flex-1 sm:flex-initial px-5 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold border border-crimson/60 transition text-center">
+                                ${nextLabel} →
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        hydrateSectionOutros();
+
+        function showSection(id, updateHash = true) {
+            const targetId = views.includes(id) ? id : 'inicio';
+
+            document.querySelectorAll('.page-view').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isActive = link.getAttribute('href') === `#${targetId}`;
+                link.classList.toggle('text-sulfur', isActive);
+                link.classList.toggle('border-crimson', isActive);
+                link.classList.toggle('border-transparent', !isActive);
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const isActive = link.getAttribute('href') === `#${targetId}`;
+                link.classList.toggle('text-sulfur', isActive);
+            });
+
+            if (updateHash && window.location.hash !== `#${targetId}`) {
+                history.pushState(null, '', `#${targetId}`);
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const id = anchor.getAttribute('href').replace('#', '');
+                if (views.includes(id)) {
+                    e.preventDefault();
+                    closeMobileMenu();
+                    showSection(id, true);
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hashId = window.location.hash.replace('#', '') || 'inicio';
+            showSection(hashId, false);
+        });
+
+        const initialHash = window.location.hash.replace('#', '') || 'inicio';
+        showSection(initialHash, false);
+
+        // 1. Partículas de ceniza y ascuas sobre TODA la página
         const canvas = document.getElementById('particlesCanvas');
         const ctx = canvas.getContext('2d');
         let particlesArray = [];
@@ -878,7 +929,6 @@
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-            // initParticles();
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
@@ -888,31 +938,27 @@
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
                 this.size = Math.random() * 2.5 + 0.8;
-                this.speedY = -(Math.random() * 1.6 + 0.4); // Ascendiendo lentamente imitando calor y ascuas
-                this.speedX = Math.random() * 1.2 - 0.6; // Movimiento lateral errático
-                this.opacity = Math.random() * 0.75 + 0.25;
+                this.speedY = -(Math.random() * 1.4 + 0.35);
+                this.speedX = Math.random() * 1.1 - 0.55;
+                this.opacity = Math.random() * 0.7 + 0.25;
 
-                // Variedad de cenizas: 65% grises/oscuras, 35% ascuas incandescentes
                 const rand = Math.random();
                 if (rand > 0.85) {
-                    this.color = '#ef4444'; // Ascuas carmesí brillantes
-                } else if (rand > 0.70) {
-                    this.color = '#f97316'; // Ascuas naranja fuego
+                    this.color = '#DCD7A3';
+                } else if (rand > 0.65) {
+                    this.color = '#991b1b';
                 } else {
-                    this.color = '#4b5563'; // Ceniza gris clásica
+                    this.color = '#8E9299';
                 }
             }
             update() {
                 this.y += this.speedY;
                 this.x += this.speedX;
-
-                // Reiniciar al fondo del viewport si sobrepasa la parte superior
                 if (this.y < -10) {
                     this.y = canvas.height + 10;
                     this.x = Math.random() * canvas.width;
-                    this.opacity = Math.random() * 0.75 + 0.25;
+                    this.opacity = Math.random() * 0.7 + 0.25;
                 }
-                // Envolver los bordes de la pantalla en horizontal
                 if (this.x < -10) this.x = canvas.width + 10;
                 if (this.x > canvas.width + 10) this.x = -10;
             }
@@ -922,25 +968,21 @@
                 ctx.globalAlpha = this.opacity;
                 ctx.fillStyle = this.color;
 
-                // Darle un sutil efecto de brillo a los elementos incandescentes
-                if (this.color !== '#4b5563') {
-                    ctx.shadowBlur = 6;
+                if (this.color !== '#8E9299') {
+                    ctx.shadowBlur = 7;
                     ctx.shadowColor = this.color;
                 } else {
                     ctx.shadowBlur = 0;
                 }
 
                 ctx.fill();
-                // Limpiar la sombra para evitar bugs gráficos en partículas sin brillo
                 ctx.shadowBlur = 0;
             }
         }
 
         function initParticles() {
             particlesArray = [];
-            // Densidad de partículas ajustada según tamaño de pantalla
             const numberOfParticles = Math.floor((canvas.width * canvas.height) / 11000);
-            console.log(`Inicializando ${numberOfParticles} partículas para un fondo dinámico y atmosférico.`);
             for (let i = 0; i < numberOfParticles; i++) {
                 particlesArray.push(new Particle());
             }
@@ -957,62 +999,105 @@
         }
         animateParticles();
 
-        // 2. Sintetizador de Audio Interactivo (Web Audio API) para Drone Cósmico / Death Metal Sub-bass
+        // 2. Sintetizador de Audio GLOBAL + Mutación aleatoria al clic del mouse
         let audioCtx = null;
         let droneOsc = null;
         let droneOsc2 = null;
-        let noiseNode = null;
         let filterNode = null;
         let masterGain = null;
         let isSynthPlaying = false;
+        let lastRandomAudioClick = 0;
+
+        function updateSynthUI(playing) {
+            const heroText = document.getElementById('synth-text');
+            const headerLabel = document.getElementById('header-synth-label');
+            const headerDot = document.getElementById('header-synth-dot');
+            const headerBtn = document.getElementById('header-synth-btn');
+
+            if (heroText) {
+                heroText.innerText = playing ? 'Detener atmósfera' : 'Activar atmósfera';
+            }
+            if (headerLabel) {
+                headerLabel.innerText = playing ? 'Audio on' : 'Audio off';
+            }
+            if (headerDot) {
+                headerDot.classList.toggle('bg-sulfur', playing);
+                headerDot.classList.toggle('animate-pulse', playing);
+                headerDot.classList.toggle('bg-steel', !playing);
+            }
+            if (headerBtn) {
+                headerBtn.classList.toggle('border-crimson', playing);
+                headerBtn.classList.toggle('border-[#262329]', !playing);
+            }
+        }
+
+        function randomizeAmbientSynth() {
+            if (!isSynthPlaying || !audioCtx || !droneOsc || !droneOsc2 || !filterNode) return;
+
+            const now = audioCtx.currentTime;
+            const randomFreq = 36 + Math.random() * 26;
+            const randomDetune = (Math.random() - 0.5) * 2.2;
+            const randomCutoff = 105 + Math.random() * 145;
+            const randomQ = 2.5 + Math.random() * 5;
+
+            droneOsc.frequency.exponentialRampToValueAtTime(randomFreq, now + 0.45);
+            droneOsc2.frequency.exponentialRampToValueAtTime(Math.max(28, randomFreq + randomDetune), now + 0.55);
+            filterNode.frequency.exponentialRampToValueAtTime(randomCutoff, now + 0.5);
+            filterNode.Q.linearRampToValueAtTime(randomQ, now + 0.5);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!isSynthPlaying) return;
+            if (e.target.closest('[data-no-random-audio="true"]')) return;
+
+            const nowMs = Date.now();
+            if (nowMs - lastRandomAudioClick < 350) return;
+            lastRandomAudioClick = nowMs;
+
+            randomizeAmbientSynth();
+        });
 
         function toggleAmbientSynth() {
             if (!audioCtx) {
-                // Inicialización tras acción del usuario
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
 
             if (isSynthPlaying) {
-                // Detener el sonido gradualmente
                 if (masterGain) {
-                    masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+                    masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
                     setTimeout(() => {
-                        droneOsc.stop();
-                        droneOsc2.stop();
+                        try {
+                            droneOsc.stop();
+                            droneOsc2.stop();
+                        } catch (e) { }
                         isSynthPlaying = false;
-                        document.getElementById('synth-text').innerText = 'Activar Atmosfera';
-                    }, 1500);
+                        updateSynthUI(false);
+                    }, 800);
                 }
             } else {
-                // Crear y arrancar sintetizador
                 masterGain = audioCtx.createGain();
-                masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
 
-                // Oscilador 1: Sub-bajo profundo (Growl fundamental)
                 droneOsc = audioCtx.createOscillator();
                 droneOsc.type = 'sawtooth';
-                droneOsc.frequency.setValueAtTime(45, audioCtx.currentTime); // Mi 1 (muy grave)
+                droneOsc.frequency.setValueAtTime(45, audioCtx.currentTime);
 
-                // Oscilador 2: Armónico desafinado para crear turbulencia analógica
                 droneOsc2 = audioCtx.createOscillator();
                 droneOsc2.type = 'sawtooth';
-                droneOsc2.frequency.setValueAtTime(45.5, audioCtx.currentTime); // Desafinado ligeramente
+                droneOsc2.frequency.setValueAtTime(45.5, audioCtx.currentTime);
 
-                // Filtro Pasa Bajos muy cerrado para que suene oscuro y pesado
                 filterNode = audioCtx.createBiquadFilter();
                 filterNode.type = 'lowpass';
                 filterNode.frequency.setValueAtTime(150, audioCtx.currentTime);
                 filterNode.Q.setValueAtTime(4, audioCtx.currentTime);
 
-                // Conexión
                 droneOsc.connect(filterNode);
                 droneOsc2.connect(filterNode);
                 filterNode.connect(masterGain);
                 masterGain.connect(audioCtx.destination);
 
-                // LFO para modular el filtro lentamente imitando vientos cósmicos
                 let lfo = audioCtx.createOscillator();
-                lfo.frequency.setValueAtTime(0.2, audioCtx.currentTime); // Muy lento
+                lfo.frequency.setValueAtTime(0.2, audioCtx.currentTime);
                 let lfoGain = audioCtx.createGain();
                 lfoGain.gain.setValueAtTime(40, audioCtx.currentTime);
                 lfo.connect(lfoGain);
@@ -1022,60 +1107,43 @@
                 droneOsc.start();
                 droneOsc2.start();
 
-                // Fade-in de atmósfera
-                masterGain.gain.exponentialRampToValueAtTime(0.6, audioCtx.currentTime + 2.0);
+                masterGain.gain.exponentialRampToValueAtTime(0.55, audioCtx.currentTime + 1.5);
 
                 isSynthPlaying = true;
-                document.getElementById('synth-text').innerText = 'Desactivar Atmosfera';
+                updateSynthUI(true);
             }
         }
 
-        // 3. Tracklist e Interacción de Letras
+        // 3. Tracklist e Interacción de Letras (independiente del audio)
         const songLyrics = {
-            1: "--- Artefacto Obsoleto ---\n\n En Proceso...",
-            2: "--- Metal Head ---\n\n En Proceso...",
-            3: "--- Tombo ---\n\n En Proceso...",
-            4: "--- Culpa Y Dolor ---\n\n En Proceso...",
-            5: "--- Catarsis ---\n\n En Proceso...",
-            6: "--- Jacko ---\n\n En Proceso...",
-            7: "--- Cerdox ---\n\n En Proceso...",
-            8: "--- La purga ---\n\n En Proceso...",
-            9: "--- Bruja Maniaca ---\n\n En Proceso...",
-            10: "--- RIP ---\n\n En Proceso..."
+            1: "--- Artefacto Obsoleto ---\n\nEn proceso...",
+            2: "--- Metal Head ---\n\nEn proceso...",
+            3: "--- Tombo ---\n\nEn proceso...",
+            4: "--- Culpa Y Dolor ---\n\nEn proceso...",
+            5: "--- Catarsis ---\n\nEn proceso...",
+            6: "--- Jacko ---\n\nEn proceso...",
+            7: "--- Cerdox ---\n\nEn proceso...",
+            8: "--- La Purga ---\n\nEn proceso...",
+            9: "--- Bruja Maniaca ---\n\nEn proceso...",
+            10: "--- RIP ---\n\nEn proceso..."
         };
 
         function selectTrack(trackId) {
-            // Reset active states
             document.querySelectorAll('.track-row').forEach(row => {
-                row.classList.remove('bg-crimson-dark/10', 'border-crimson/20');
-                row.classList.add('bg-transparent', 'border-zinc-900');
+                row.classList.remove('bg-crimson-dark/25', 'border-crimson/40');
+                row.classList.add('bg-void', 'border-[#262329]');
             });
 
-            // Highlight active row
             const activeRow = document.getElementById(`track-${trackId}`);
-            activeRow.classList.remove('bg-transparent', 'border-zinc-900');
-            activeRow.classList.add('bg-crimson-dark/10', 'border-crimson/20');
+            activeRow.classList.remove('bg-void', 'border-[#262329]');
+            activeRow.classList.add('bg-crimson-dark/25', 'border-crimson/40');
 
-            // Actualizar Letra
-            const textElement = document.getElementById('lyrics-content');
-            textElement.innerText = songLyrics[trackId];
-
-            // Si el sintetizador está activo, modificar su frecuencia de base con el track elegido para interactividad
-            if (isSynthPlaying && audioCtx) {
-                let baseFreq = 45;
-                if (trackId === 2) baseFreq = 50;
-                if (trackId === 3) baseFreq = 38; // Súper grave para la voz ultra baja
-                if (trackId === 4) baseFreq = 60; // Un poco más agudo e histérico
-
-                droneOsc.frequency.exponentialRampToValueAtTime(baseFreq, audioCtx.currentTime + 0.5);
-                droneOsc2.frequency.exponentialRampToValueAtTime(baseFreq + 0.5, audioCtx.currentTime + 0.5);
-            }
+            document.getElementById('lyrics-content').innerText = songLyrics[trackId];
         }
 
-        // Cargar primera letra por defecto
         selectTrack(1);
 
-        // 4. CARRITO DE COMPRAS INTERACTIVO (Local in-memory)
+        // 4. Carrito de Compras
         let cart = [];
         const cartCount = document.getElementById('cart-count');
         const cartItems = document.getElementById('cart-items');
@@ -1086,9 +1154,29 @@
             cartDrawer.classList.toggle('translate-x-full');
         }
 
+        function setMobileMenuState(open) {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            if (!menu) return;
+            menu.classList.toggle('hidden', !open);
+            if (btn) btn.setAttribute('aria-expanded', String(open));
+        }
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            if (!menu) return;
+            setMobileMenuState(menu.classList.contains('hidden'));
+        }
+
+        function closeMobileMenu() {
+            setMobileMenuState(false);
+        }
+
+        function openNavigationFromOutro() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.innerWidth < 768) {
+                setMobileMenuState(true);
+            }
         }
 
         function addToCart(name, price) {
@@ -1100,7 +1188,6 @@
             }
             updateCartUI();
 
-            // Animación del botón carrito
             cartCount.classList.remove('opacity-0');
             cartCount.classList.add('scale-125');
             setTimeout(() => cartCount.classList.remove('scale-125'), 200);
@@ -1112,31 +1199,28 @@
         }
 
         function updateCartUI() {
-            // Cantidad total
             const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
             cartCount.innerText = totalItems;
             if (totalItems === 0) {
                 cartCount.classList.add('opacity-0');
-                cartItems.innerHTML = '<p class="text-steel text-center text-sm py-8 uppercase tracking-widest">El cofre está vacío temporalmente.</p>';
+                cartItems.innerHTML = '<p class="text-steel text-center text-sm py-8 uppercase tracking-widest">No hay artículos en tu pedido.</p>';
                 cartTotal.innerText = '$0 COP';
                 return;
-            } else {
-                cartCount.classList.remove('opacity-0');
             }
+            cartCount.classList.remove('opacity-0');
 
-            // Renderizado items
             cartItems.innerHTML = '';
             let total = 0;
             cart.forEach(item => {
                 total += item.price * item.quantity;
                 const div = document.createElement('div');
-                div.className = 'flex items-center justify-between p-3 bg-zinc-950 border border-zinc-900';
+                div.className = 'flex items-center justify-between p-3 bg-void border border-[#262329]';
                 div.innerHTML = `
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-white">${item.name}</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-bone">${item.name}</p>
                         <p class="text-[10px] text-steel font-mono">${item.quantity} x $${item.price.toLocaleString('es-CO')} COP</p>
                     </div>
-                    <button onclick="removeFromCart('${item.name}')" class="text-xs text-crimson hover:text-crimson-glow font-bold uppercase tracking-wider transition">Eliminar</button>
+                    <button onclick="removeFromCart('${item.name}')" class="text-xs text-crimson hover:text-sulfur font-bold uppercase tracking-wider transition">Quitar</button>
                 `;
                 cartItems.appendChild(div);
             });
@@ -1146,16 +1230,14 @@
 
         function checkout() {
             if (cart.length === 0) return;
-            let message = `Saludos Turbulentus, deseo adquirir talismanes de destrucción:\n\n`;
+            let message = `Hola TURBULENTUS, quiero hacer este pedido:\n\n`;
             cart.forEach(item => {
-                message += `- ${item.name} (Cant: ${item.quantity})\n`;
+                message += `- ${item.name} (x${item.quantity})\n`;
             });
             const totalVal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-            message += `\nTotal: $${totalVal.toLocaleString('es-CO')} COP\nEnvío coordinado a mi ubicación.`;
+            message += `\nTotal: $${totalVal.toLocaleString('es-CO')} COP\nQuedo atento para coordinar envío y pago.`;
 
-            // Enlace de whatsapp codificado
-            const encodedText = encodeURIComponent(message);
-            window.open(`https://wa.me/573142165722?text=${encodedText}`, '_blank');
+            window.open(`https://wa.me/573142165722?text=${encodeURIComponent(message)}`, '_blank');
         }
 
         // 5. Envío de Formulario de Contacto
