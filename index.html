@@ -845,24 +845,26 @@
 
         function hydrateSectionOutros() {
             document.querySelectorAll('.section-outro').forEach(outro => {
+                outro.classList.add('md:hidden');
+
                 const nextId = outro.dataset.next || 'inicio';
                 const nextLabel = outro.dataset.nextLabel || 'Inicio';
 
                 outro.innerHTML = `
-                    <div class="solid-card border-crimson/35 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="solid-card border-crimson/35 p-5 flex flex-col items-start gap-4">
                         <div class="space-y-1">
                             <span class="text-[10px] uppercase tracking-widest text-sulfur font-bold">SIGUIENTE FASE</span>
-                            <p class="text-xs md:text-sm uppercase tracking-widest text-bone">
+                            <p class="text-xs uppercase tracking-widest text-bone">
                                 EL CÍRCULO SIGUE GIRANDO.
                             </p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                        <div class="flex flex-wrap items-center gap-3 w-full">
                             <button type="button" onclick="openNavigationFromOutro()" data-no-random-audio="true"
-                                class="flex-1 sm:flex-initial px-4 py-2.5 bg-void hover:bg-[#1a181e] text-bone text-xs uppercase tracking-widest font-bold border border-[#32303a] hover:border-sulfur transition">
+                                class="flex-1 px-4 py-2.5 bg-void hover:bg-[#1a181e] text-bone text-xs uppercase tracking-widest font-bold border border-[#32303a] hover:border-sulfur transition">
                                 Abrir menú
                             </button>
                             <a href="#${nextId}"
-                                class="flex-1 sm:flex-initial px-5 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold border border-crimson/60 transition text-center">
+                                class="flex-1 px-5 py-2.5 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold border border-crimson/60 transition text-center">
                                 ${nextLabel} →
                             </a>
                         </div>
