@@ -931,8 +931,7 @@
     </div>
 
     <!-- SCRIPTS INTERACTIVOS -->
-    <script>
-        // 0. ENRUTAMIENTO SPA POR HASH + BLOQUES DE CIERRE DE VISTA
+    <script>// 0. ENRUTAMIENTO SPA POR HASH + BLOQUES DE CIERRE DE VISTA
         const views = Array.from(document.querySelectorAll('.page-view')).map(el => el.id);
 
         function hydrateSectionOutros() {
@@ -1061,8 +1060,14 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function extractTikTokId(url = '') {
+            const match = String(url).match(/\/(?:video|photo)\/(\d+)/i);
+            return match ? match[1] : null;
+        }
+
         function buildEmbedMarkup(item, platform) {
             const safeUrl = escapeHTML(item.url || '');
+            const safeEmbedUrl = escapeHTML(item.embed_url || item.url || '');
 
             if (platform === 'instagram') {
                 return `
@@ -1075,25 +1080,52 @@
             }
 
             if (platform === 'tiktok') {
+                const videoId = item.video_id || extractTikTokId(item.url);
+                if (!videoId) {
+                    return `
+                        <div class="h-64 bg-void flex flex-col items-center justify-center p-6 text-center border border-[#262329]">
+                            <p class="text-xs uppercase tracking-widest text-steel">No se pudo leer el ID de TikTok</p>
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                                class="mt-3 px-4 py-2 bg-crimson text-white text-xs uppercase tracking-widest font-bold">
+                                Abrir en TikTok
+                            </a>
+                        </div>
+                    `;
+                }
                 return `
-                    <blockquote class="tiktok-embed" cite="${safeUrl}" style="max-width:100%; min-width:100%; margin:0;">
-                        <section>
-                            <a target="_blank" rel="noopener noreferrer" href="${safeUrl}"
-                                class="text-xs text-sulfur underline">Ver video en TikTok</a>
-                        </section>
-                    </blockquote>
+                    <iframe src="https://www.tiktok.com/embed/v2/${encodeURIComponent(videoId)}"
+                        height="520" loading="lazy" frameborder="0"
+                        allow="encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen class="w-full bg-void"></iframe>
                 `;
             }
 
             if (platform === 'facebook') {
-                const encoded = encodeURIComponent(item.url || '');
-                const isVideo = /watch|reel|videos|fb\.watch/i.test(item.url || '');
+                const rawTarget = item.embed_url || item.url || '';
+                const isShareLink = /facebook\.com\/share\//i.test(rawTarget);
+                if (isShareLink) {
+                    return `
+                        <div class="h-64 bg-void flex flex-col items-center justify-center p-6 text-center border border-[#262329] gap-3">
+                            <p class="text-xs uppercase tracking-widest text-sulfur font-bold">Enlace /share/ de Facebook</p>
+                            <p class="text-[11px] text-steel max-w-xs">
+                                Facebook no permite embeber enlaces /share/. Abre el original y pega la URL final en Gallery.json.
+                            </p>
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
+                                Abrir en Facebook →
+                            </a>
+                        </div>
+                    `;
+                }
+
+                const encoded = encodeURIComponent(safeEmbedUrl);
+                const isVideo = /watch|reel|videos|fb\.watch/i.test(rawTarget);
                 const pluginBase = isVideo
                     ? 'https://www.facebook.com/plugins/video.php?href='
                     : 'https://www.facebook.com/plugins/post.php?href=';
                 return `
                     <iframe src="${pluginBase}${encoded}&show_text=false&width=500"
-                        height="340" scrolling="no" frameborder="0" allowfullscreen="true"
+                        height="340" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"
                         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                         class="w-full bg-void"></iframe>
                 `;
@@ -1120,14 +1152,6 @@
                 ig.async = true;
                 document.body.appendChild(ig);
             }
-
-            const existingTt = document.getElementById('tt-embed-script');
-            if (existingTt) existingTt.remove();
-            const tt = document.createElement('script');
-            tt.id = 'tt-embed-script';
-            tt.src = 'https://www.tiktok.com/embed.js';
-            tt.async = true;
-            document.body.appendChild(tt);
         }
 
         function setGalleryFilter(filter) {
