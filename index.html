@@ -1018,10 +1018,16 @@
         const initialHash = window.location.hash.replace('#', '') || 'inicio';
         showSection(initialHash, false);
 
-        // 0.5 GALERÍA DINÁMICA DESDE Gallery.json + ENVÍO POR WHATSAPP
+        // 0.5 GALERÍA DINÁMICA DESDE Gallery.json + ACORDEÓN LAZY + ENVÍO POR WHATSAPP
         let galleryData = [];
         let galleryFilter = 'all';
+        let expandedGalleryEvents = new Set();
+        let galleryInitialized = false;
         const fallbackGalleryHTML = document.getElementById('gallery-events-container').innerHTML;
+
+        function getEventKey(eventItem, index) {
+            return String(eventItem.id || eventItem.evento || `event-${index}`);
+        }
 
         function toggleFanSubmitBox() {
             document.getElementById('fan-submit-form').classList.toggle('hidden');
@@ -1108,7 +1114,7 @@
                         <div class="h-64 bg-void flex flex-col items-center justify-center p-6 text-center border border-[#262329] gap-3">
                             <p class="text-xs uppercase tracking-widest text-sulfur font-bold">Enlace /share/ de Facebook</p>
                             <p class="text-[11px] text-steel max-w-xs">
-                                Facebook no permite embeber enlaces /share/. Abre el original y pega la URL final en Gallery.json.
+                                Facebook bloquea el embed de enlaces /share/. Usa el enlace directo o agrega embed_url con la URL final.
                             </p>
                             <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
                                 class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white text-xs uppercase tracking-widest font-bold transition">
@@ -1168,6 +1174,78 @@
             renderGalleryEvents();
         }
 
+        function buildEventCardsHTML(eventItem, filtered) {
+            return filtered.map(pub => {
+                const platform = detectPlatform(pub);
+                const badge = platform.toUpperCase();
+                const tipo = pub.tipo ? ` • ${escapeHTML(pub.tipo)}` : '';
+                const autor = pub.autor ? `<span class="text-sulfur">${escapeHTML(pub.autor)}</span>` : '';
+                const desc = pub.descripcion
+                    ? `<p class="text-xs text-bone/90 leading-relaxed">${escapeHTML(pub.descripcion)}</p>`
+                    : '';
+
+                return `
+                    <article class="solid-card p-4 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-widest">
+                                <span class="bg-crimson text-white px-2 py-0.5 font-bold">${badge}${tipo}</span>
+                                ${autor}
+                            </div>
+                            <div class="embed-slot bg-void border border-[#262329] p-2 overflow-hidden">
+                                ${buildEmbedMarkup(pub, platform)}
+                            </div>
+                            ${desc}
+                        </div>
+                        <div class="pt-3 border-t border-[#262329] flex items-center justify-between text-[11px] uppercase tracking-widest">
+                            <span class="text-steel">${escapeHTML(eventItem.fecha || '')}</span>
+                            <a href="${escapeHTML(pub.url || '#')}" target="_blank" rel="noopener noreferrer"
+                                class="text-sulfur hover:text-white font-bold transition">
+                                Abrir original →
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleGalleryEvent(encodedKey) {
+            const key = decodeURIComponent(encodedKey);
+            const body = document.getElementById(`gallery-body-${CSS.escape(key)}`);
+            const btn = document.getElementById(`gallery-toggle-${CSS.escape(key)}`);
+            const icon = document.getElementById(`gallery-icon-${CSS.escape(key)}`);
+            if (!body || !btn) return;
+
+            const isOpen = expandedGalleryEvents.has(key);
+            if (isOpen) {
+                expandedGalleryEvents.delete(key);
+                body.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+                if (icon) icon.textContent = '+';
+                return;
+            }
+
+            expandedGalleryEvents.add(key);
+            if (!body.dataset.mounted) {
+                const index = Number(body.dataset.eventIndex);
+                const eventItem = galleryData[index];
+                if (eventItem) {
+                    const pubs = Array.isArray(eventItem.publicaciones) ? eventItem.publicaciones : [];
+                    const filtered = pubs.filter(pub => {
+                        if (pub.activo === false) return false;
+                        const platform = detectPlatform(pub);
+                        return galleryFilter === 'all' || platform === galleryFilter;
+                    });
+                    body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">${buildEventCardsHTML(eventItem, filtered)}</div>`;
+                    body.dataset.mounted = 'true';
+                }
+            }
+
+            body.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (icon) icon.textContent = '−';
+            refreshEmbedScripts();
+        }
+
         function renderGalleryEvents() {
             const container = document.getElementById('gallery-events-container');
             const status = document.getElementById('gallery-status');
@@ -1178,53 +1256,56 @@
                 return;
             }
 
+            const visibleEvents = galleryData
+                .map((eventItem, index) => {
+                    const pubs = Array.isArray(eventItem.publicaciones) ? eventItem.publicaciones : [];
+                    const filtered = pubs.filter(pub => {
+                        if (pub.activo === false) return false;
+                        const platform = detectPlatform(pub);
+                        return galleryFilter === 'all' || platform === galleryFilter;
+                    });
+                    return { eventItem, index, filtered };
+                })
+                .filter(entry => entry.filtered.length > 0);
+
+            if (visibleEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="solid-card p-8 text-center space-y-2">
+                        <p class="text-sm uppercase tracking-widest text-bone">Sin registros en este filtro.</p>
+                        <p class="text-xs text-steel">Prueba con "Todos" o envía el primer enlace por WhatsApp.</p>
+                    </div>
+                `;
+                if (status) status.textContent = '0 publicaciones activas';
+                return;
+            }
+
+            if (!galleryInitialized) {
+                expandedGalleryEvents = new Set([getEventKey(visibleEvents[0].eventItem, visibleEvents[0].index)]);
+                galleryInitialized = true;
+            }
+
             let totalVisible = 0;
-            const blocks = galleryData.map(eventItem => {
-                const pubs = Array.isArray(eventItem.publicaciones) ? eventItem.publicaciones : [];
-                const filtered = pubs.filter(pub => {
-                    if (pub.activo === false) return false;
-                    const platform = detectPlatform(pub);
-                    return galleryFilter === 'all' || platform === galleryFilter;
-                });
+            let hasExpandedEmbeds = false;
 
-                if (filtered.length === 0) return '';
+            const blocks = visibleEvents.map(({ eventItem, index, filtered }) => {
                 totalVisible += filtered.length;
+                const key = getEventKey(eventItem, index);
+                const encodedKey = encodeURIComponent(key);
+                const isOpen = expandedGalleryEvents.has(key);
+                if (isOpen) hasExpandedEmbeds = true;
 
-                const cards = filtered.map(pub => {
-                    const platform = detectPlatform(pub);
-                    const badge = platform.toUpperCase();
-                    const tipo = pub.tipo ? ` • ${escapeHTML(pub.tipo)}` : '';
-                    const autor = pub.autor ? `<span class="text-sulfur">${escapeHTML(pub.autor)}</span>` : '';
-                    const desc = pub.descripcion
-                        ? `<p class="text-xs text-bone/90 leading-relaxed">${escapeHTML(pub.descripcion)}</p>`
-                        : '';
-
-                    return `
-                        <article class="solid-card p-4 flex flex-col justify-between gap-4">
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-widest">
-                                    <span class="bg-crimson text-white px-2 py-0.5 font-bold">${badge}${tipo}</span>
-                                    ${autor}
-                                </div>
-                                <div class="embed-slot bg-void border border-[#262329] p-2 overflow-hidden">
-                                    ${buildEmbedMarkup(pub, platform)}
-                                </div>
-                                ${desc}
-                            </div>
-                            <div class="pt-3 border-t border-[#262329] flex items-center justify-between text-[11px] uppercase tracking-widest">
-                                <span class="text-steel">${escapeHTML(eventItem.fecha || '')}</span>
-                                <a href="${escapeHTML(pub.url || '#')}" target="_blank" rel="noopener noreferrer"
-                                    class="text-sulfur hover:text-white font-bold transition">
-                                    Abrir original →
-                                </a>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
+                const bodyContent = isOpen
+                    ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">${buildEventCardsHTML(eventItem, filtered)}</div>`
+                    : '';
 
                 return `
-                    <section class="space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-crimson/35 pb-3">
+                    <section class="solid-card p-4 md:p-5">
+                        <button type="button" id="gallery-toggle-${escapeHTML(key)}"
+                            data-no-random-audio="true"
+                            aria-expanded="${isOpen ? 'true' : 'false'}"
+                            aria-controls="gallery-body-${escapeHTML(key)}"
+                            onclick="toggleGalleryEvent('${encodedKey}')"
+                            class="w-full flex items-center justify-between gap-4 text-left pb-3 border-b border-crimson/35 hover:border-crimson transition">
                             <div>
                                 <span class="text-[10px] uppercase tracking-widest text-sulfur font-bold">
                                     ${escapeHTML(eventItem.fecha || '')} ${eventItem.lugar ? `• ${escapeHTML(eventItem.lugar)}` : ''}
@@ -1233,42 +1314,45 @@
                                     ${escapeHTML(eventItem.evento || 'Evento')}
                                 </h3>
                             </div>
-                            <span class="text-xs uppercase tracking-widest text-steel">
-                                ${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            ${cards}
+                            <div class="flex items-center gap-3 shrink-0">
+                                <span class="text-xs uppercase tracking-widest text-steel">
+                                    ${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}
+                                </span>
+                                <span id="gallery-icon-${escapeHTML(key)}"
+                                    class="h-8 w-8 flex items-center justify-center bg-void border border-crimson/50 text-sulfur font-mono text-lg leading-none">
+                                    ${isOpen ? '−' : '+'}
+                                </span>
+                            </div>
+                        </button>
+                        <div id="gallery-body-${escapeHTML(key)}"
+                            data-event-index="${index}"
+                            data-mounted="${isOpen ? 'true' : 'false'}"
+                            class="${isOpen ? '' : 'hidden'}">
+                            ${bodyContent}
                         </div>
                     </section>
                 `;
-            }).filter(Boolean);
+            });
 
-            if (blocks.length === 0) {
-                container.innerHTML = `
-                    <div class="solid-card p-8 text-center space-y-2">
-                        <p class="text-sm uppercase tracking-widest text-bone">Sin registros en este filtro.</p>
-                        <p class="text-xs text-steel">Prueba con "Todos" o envía el primer enlace por WhatsApp.</p>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = blocks.join('');
-            }
+            container.innerHTML = blocks.join('');
 
             if (status) {
-                status.textContent = `${totalVisible} ${totalVisible === 1 ? 'publicación activa' : 'publicaciones activas'}`;
+                status.textContent = `${totalVisible} ${totalVisible === 1 ? 'publicación activa' : 'publicaciones activas'} • ${visibleEvents.length} ${visibleEvents.length === 1 ? 'evento' : 'eventos'}`;
             }
 
-            refreshEmbedScripts();
+            if (hasExpandedEmbeds) {
+                refreshEmbedScripts();
+            }
         }
 
         async function loadGalleryJSON() {
             const status = document.getElementById('gallery-status');
             try {
-                const res = await fetch('Gallery.json', {cache: 'no-store'});
+                const res = await fetch('Gallery.json', { cache: 'no-store' });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 galleryData = Array.isArray(data) ? data : (data.eventos || []);
+                galleryInitialized = false;
                 renderGalleryEvents();
             } catch (err) {
                 if (status) status.textContent = 'Archivo base (sin Gallery.json activo)';
