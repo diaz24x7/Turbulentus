@@ -1,42 +1,50 @@
 [
-  {
-    "id": "usaquen-2024-04-20",
-    "evento": "Usaquén Sonidos Extremos",
-    "fecha": "2024-04-20",
-    "lugar": "A Fuego Centro Cultural, Bogotá",
-    "publicaciones": [
-      {
-        "plataforma": "instagram",
-        "tipo": "reel",
-        "url": "https://www.instagram.com/p/C2OOhNhLune/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
-        "autor": "@diaz24x7",
-        "descripcion": "Pogo completo durante Catarsis",
-        "activo": true
-      },
-      {
-        "plataforma": "tiktok",
-        "tipo": "video",
-        "url": "https://www.tiktok.com/@nicolaskogi/video/7081514881219939589",
-        "autor": "@nicolaskogi",
-        "descripcion": "Inicio del show desde primera fila",
-        "activo": true
-      }
-    ]
-  },
-  {
-    "id": "experimental-2024-02-24",
-    "evento": "De Regreso a Clases",
-    "fecha": "2024-02-24",
-    "lugar": "Experimental Bar, Bogotá",
-    "publicaciones": [
-      {
-        "plataforma": "facebook",
-        "tipo": "video",
-        "url": "https://www.facebook.com/anhuar.arciria/posts/pfbid0goHfBcDbJbxSRBfRptCMSyErztF9qq5baM1Ckw7rSfr3Eg7AsrYiGFS3PewPMyRel",
-        "autor": "Nico Diaz",
-        "descripcion": "Solo y cierre del set",
-        "activo": true
-      }
-    ]
-  }
+    {
+        "id": "usaquen-2024-04-20",
+        "evento": "Usaquén Sonidos Extremos",
+        "fecha": "2024-04-20",
+        "lugar": "A Fuego Centro Cultural, Bogotá",
+        "publicaciones": [
+            {
+                "plataforma": "instagram",
+                "tipo": "reel",
+                "url": "https://www.instagram.com/p/C2OOhNhLune/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                "autor": "@diaz24x7",
+                "descripcion": "Pogo completo durante Catarsis",
+                "activo": true
+            },
+            {
+                "plataforma": "tiktok",
+                "tipo": "video",
+                "url": "https://www.tiktok.com/@nicolaskogi/video/7081514881219939589",
+                "autor": "@nicolaskogi",
+                "descripcion": "Inicio del show desde primera fila",
+                "activo": true
+            },
+            {
+                "plataforma": "facebook",
+                "tipo": "post",
+                "url": "https://www.facebook.com/anhuar.arciria/posts/pfbid0goHfBcDbJbxSRBfRptCMSyErztF9qq5baM1Ckw7rSfr3Eg7AsrYiGFS3PewPMyRel",
+                "autor": "Anhuar Arciria",
+                "descripcion": "Solo y cierre del set",
+                "activo": true
+            }
+        ]
+    },
+    {
+        "id": "experimental-2024-02-24",
+        "evento": "De Regreso a Clases",
+        "fecha": "2024-02-24",
+        "lugar": "Experimental Bar, Bogotá",
+        "publicaciones": [
+            {
+                "plataforma": "facebook",
+                "tipo": "post",
+                "url": "https://www.facebook.com/anhuar.arciria/posts/pfbid0goHfBcDbJbxSRBfRptCMSyErztF9qq5baM1Ckw7rSfr3Eg7AsrYiGFS3PewPMyRel",
+                "autor": "Anhuar Arciria",
+                "descripcion": "Solo y cierre del set",
+                "activo": true
+            }
+        ]
+    }
 ]
