@@ -38,6 +38,10 @@
         }
     </script>
     <style>
+        iframe {
+            min-width: 0 !important;
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -447,7 +451,8 @@
                                 ¿Estuviste en el pogo? Envía tus publicaciones
                             </h3>
                             <p class="text-xs text-steel tracking-wider">
-                                Pega el enlace de Instagram (foto, carrusel o reel), TikTok o Facebook. Lo revisamos y lo
+                                Pega el enlace de Instagram (foto, carrusel o reel), TikTok o Facebook. Lo revisamos y
+                                lo
                                 sumamos a <span class="text-bone font-mono">Gallery.json</span>.
                             </p>
                         </div>
@@ -462,11 +467,9 @@
                         <input id="fan-event-input" type="text" required
                             placeholder="Evento o fecha (ej. Usaquén Sonidos Extremos)"
                             class="md:col-span-4 bg-void border border-[#262329] focus:border-crimson-glow px-3 py-2.5 text-xs text-bone outline-none">
-                        <input id="fan-url-input" type="url" required
-                            placeholder="Link de Instagram, TikTok o Facebook"
+                        <input id="fan-url-input" type="url" required placeholder="Link de Instagram, TikTok o Facebook"
                             class="md:col-span-5 bg-void border border-[#262329] focus:border-crimson-glow px-3 py-2.5 text-xs text-bone outline-none">
-                        <input id="fan-author-input" type="text"
-                            placeholder="@usuario o crédito (opcional)"
+                        <input id="fan-author-input" type="text" placeholder="@usuario o crédito (opcional)"
                             class="md:col-span-3 bg-void border border-[#262329] focus:border-crimson-glow px-3 py-2.5 text-xs text-bone outline-none">
                         <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
                             <span class="text-[11px] text-steel">
@@ -509,7 +512,8 @@
                 <div id="gallery-events-container" class="space-y-12">
                     <!-- Respaldo inicial si Gallery.json aún no responde o se abre por file:// -->
                     <div class="space-y-4">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-crimson/35 pb-2">
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2 border-b border-crimson/35 pb-2">
                             <h3 class="font-metal text-2xl md:text-3xl text-bone tracking-wider">Registro base</h3>
                             <span class="text-xs uppercase tracking-widest text-sulfur">Bogotá • Archivo</span>
                         </div>
@@ -519,22 +523,25 @@
                                     class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-105 filter grayscale hover:grayscale-0">
                                 <div
                                     class="absolute inset-0 bg-void/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
-                                    <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Live en Bogotá</span>
+                                    <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Live en
+                                        Bogotá</span>
                                     <h3 class="text-lg font-bold uppercase text-white mt-1">Devastación del Círculo</h3>
                                     <p class="text-xs text-bone mt-1">Cuando la masa se vuelve una sola fuerza.</p>
                                 </div>
                             </div>
 
                             <div class="relative group overflow-hidden solid-card border-l-4 border-l-crimson">
-                                <div class="w-full h-72 bg-[#141216] flex flex-col items-center justify-center p-6 text-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-sulfur/80 mb-3" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
+                                <div
+                                    class="w-full h-72 bg-[#141216] flex flex-col items-center justify-center p-6 text-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-sulfur/80 mb-3"
+                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                             d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
                                     </svg>
                                     <h3 class="font-metal text-2xl text-bone">CIELO ROJO E INVERSIÓN</h3>
                                     <p class="text-xs text-sulfur uppercase mt-2 tracking-wider leading-relaxed">
-                                        Nuestra atmósfera visual está inspirada en horizontes sangrientos, nubes de azufre y la
+                                        Nuestra atmósfera visual está inspirada en horizontes sangrientos, nubes de
+                                        azufre y la
                                         sensación inminente de que todo puede terminar.
                                     </p>
                                 </div>
@@ -545,7 +552,8 @@
                                     class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-105 filter hue-rotate-15">
                                 <div
                                     class="absolute inset-0 bg-void/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
-                                    <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Sesión Oficial</span>
+                                    <span class="text-xs text-sulfur uppercase tracking-widest font-bold">Sesión
+                                        Oficial</span>
                                     <h3 class="text-lg font-bold uppercase text-white mt-1">La Fuerza del Pogo</h3>
                                     <p class="text-xs text-bone mt-1">Representación física de lo inevitable.</p>
                                 </div>
@@ -968,7 +976,7 @@
             const target = document.getElementById(targetId);
             if (target) {
                 target.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'instant' });
+                window.scrollTo({top: 0, behavior: 'instant'});
             }
 
             if (targetId === 'galeria') {
@@ -1233,7 +1241,7 @@
         async function loadGalleryJSON() {
             const status = document.getElementById('gallery-status');
             try {
-                const res = await fetch('Gallery.json', { cache: 'no-store' });
+                const res = await fetch('Gallery.json', {cache: 'no-store'});
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 galleryData = Array.isArray(data) ? data : (data.eventos || []);
@@ -1496,7 +1504,7 @@
         }
 
         function openNavigationFromOutro() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({top: 0, behavior: 'smooth'});
             if (window.innerWidth < 768) {
                 setMobileMenuState(true);
             }
@@ -1507,7 +1515,7 @@
             if (existingItem) {
                 existingItem.quantity += 1;
             } else {
-                cart.push({ name, price, quantity: 1 });
+                cart.push({name, price, quantity: 1});
             }
             updateCartUI();
 

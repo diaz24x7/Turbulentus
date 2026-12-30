@@ -16,8 +16,8 @@
       {
         "plataforma": "tiktok",
         "tipo": "video",
-        "url": "https://www.tiktok.com/@usuario_fan/video/1234567890",
-        "autor": "@usuario_fan",
+        "url": "https://www.tiktok.com/@nicolaskogi/video/7081514881219939589?is_from_webapp=1&sender_device=pc",
+        "autor": "@nicolaskogi",
         "descripcion": "Inicio del show desde primera fila",
         "activo": true
       }
@@ -32,10 +32,10 @@
       {
         "plataforma": "facebook",
         "tipo": "video",
-        "url": "https://www.facebook.com/watch/?v=1234567890",
-        "autor": "Nombre del asistente",
+        "url": "https://www.facebook.com/share/p/14zsvNKv7RG/",
+        "autor": "Nico Diaz",
         "descripcion": "Solo y cierre del set",
-        "activo": false
+        "activo": true
       }
     ]
   }
