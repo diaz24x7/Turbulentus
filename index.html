@@ -931,7 +931,8 @@
     </div>
 
     <!-- SCRIPTS INTERACTIVOS -->
-    <script>// 0. ENRUTAMIENTO SPA POR HASH + BLOQUES DE CIERRE DE VISTA
+    <script>
+        // 0. ENRUTAMIENTO SPA POR HASH + BLOQUES DE CIERRE DE VISTA
         const views = Array.from(document.querySelectorAll('.page-view')).map(el => el.id);
 
         function hydrateSectionOutros() {
@@ -1027,6 +1028,10 @@
 
         function getEventKey(eventItem, index) {
             return String(eventItem.id || eventItem.evento || `event-${index}`);
+        }
+
+        function safeDomId(prefix, key) {
+            return `${prefix}-${encodeURIComponent(key).replace(/%/g, '_')}`;
         }
 
         function toggleFanSubmitBox() {
@@ -1208,11 +1213,14 @@
             }).join('');
         }
 
-        function toggleGalleryEvent(encodedKey) {
-            const key = decodeURIComponent(encodedKey);
-            const body = document.getElementById(`gallery-body-${CSS.escape(key)}`);
-            const btn = document.getElementById(`gallery-toggle-${CSS.escape(key)}`);
-            const icon = document.getElementById(`gallery-icon-${CSS.escape(key)}`);
+        function toggleGalleryEvent(index) {
+            const eventItem = galleryData[index];
+            if (!eventItem) return;
+
+            const key = getEventKey(eventItem, index);
+            const body = document.getElementById(safeDomId('gallery-body', key));
+            const btn = document.getElementById(safeDomId('gallery-toggle', key));
+            const icon = document.getElementById(safeDomId('gallery-icon', key));
             if (!body || !btn) return;
 
             const isOpen = expandedGalleryEvents.has(key);
@@ -1225,19 +1233,15 @@
             }
 
             expandedGalleryEvents.add(key);
-            if (!body.dataset.mounted) {
-                const index = Number(body.dataset.eventIndex);
-                const eventItem = galleryData[index];
-                if (eventItem) {
-                    const pubs = Array.isArray(eventItem.publicaciones) ? eventItem.publicaciones : [];
-                    const filtered = pubs.filter(pub => {
-                        if (pub.activo === false) return false;
-                        const platform = detectPlatform(pub);
-                        return galleryFilter === 'all' || platform === galleryFilter;
-                    });
-                    body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">${buildEventCardsHTML(eventItem, filtered)}</div>`;
-                    body.dataset.mounted = 'true';
-                }
+            if (body.dataset.mounted !== 'true') {
+                const pubs = Array.isArray(eventItem.publicaciones) ? eventItem.publicaciones : [];
+                const filtered = pubs.filter(pub => {
+                    if (pub.activo === false) return false;
+                    const platform = detectPlatform(pub);
+                    return galleryFilter === 'all' || platform === galleryFilter;
+                });
+                body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">${buildEventCardsHTML(eventItem, filtered)}</div>`;
+                body.dataset.mounted = 'true';
             }
 
             body.classList.remove('hidden');
@@ -1264,7 +1268,7 @@
                         const platform = detectPlatform(pub);
                         return galleryFilter === 'all' || platform === galleryFilter;
                     });
-                    return { eventItem, index, filtered };
+                    return {eventItem, index, filtered};
                 })
                 .filter(entry => entry.filtered.length > 0);
 
@@ -1287,12 +1291,15 @@
             let totalVisible = 0;
             let hasExpandedEmbeds = false;
 
-            const blocks = visibleEvents.map(({ eventItem, index, filtered }) => {
+            const blocks = visibleEvents.map(({eventItem, index, filtered}) => {
                 totalVisible += filtered.length;
                 const key = getEventKey(eventItem, index);
-                const encodedKey = encodeURIComponent(key);
                 const isOpen = expandedGalleryEvents.has(key);
                 if (isOpen) hasExpandedEmbeds = true;
+
+                const toggleId = safeDomId('gallery-toggle', key);
+                const bodyId = safeDomId('gallery-body', key);
+                const iconId = safeDomId('gallery-icon', key);
 
                 const bodyContent = isOpen
                     ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">${buildEventCardsHTML(eventItem, filtered)}</div>`
@@ -1300,11 +1307,11 @@
 
                 return `
                     <section class="solid-card p-4 md:p-5">
-                        <button type="button" id="gallery-toggle-${escapeHTML(key)}"
+                        <button type="button" id="${toggleId}"
                             data-no-random-audio="true"
                             aria-expanded="${isOpen ? 'true' : 'false'}"
-                            aria-controls="gallery-body-${escapeHTML(key)}"
-                            onclick="toggleGalleryEvent('${encodedKey}')"
+                            aria-controls="${bodyId}"
+                            onclick="toggleGalleryEvent(${index})"
                             class="w-full flex items-center justify-between gap-4 text-left pb-3 border-b border-crimson/35 hover:border-crimson transition">
                             <div>
                                 <span class="text-[10px] uppercase tracking-widest text-sulfur font-bold">
@@ -1318,13 +1325,13 @@
                                 <span class="text-xs uppercase tracking-widest text-steel">
                                     ${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}
                                 </span>
-                                <span id="gallery-icon-${escapeHTML(key)}"
+                                <span id="${iconId}"
                                     class="h-8 w-8 flex items-center justify-center bg-void border border-crimson/50 text-sulfur font-mono text-lg leading-none">
                                     ${isOpen ? '−' : '+'}
                                 </span>
                             </div>
                         </button>
-                        <div id="gallery-body-${escapeHTML(key)}"
+                        <div id="${bodyId}"
                             data-event-index="${index}"
                             data-mounted="${isOpen ? 'true' : 'false'}"
                             class="${isOpen ? '' : 'hidden'}">
@@ -1334,6 +1341,8 @@
                 `;
             });
 
+            container.classList.remove('space-y-12');
+            container.classList.add('space-y-4');
             container.innerHTML = blocks.join('');
 
             if (status) {
@@ -1348,7 +1357,7 @@
         async function loadGalleryJSON() {
             const status = document.getElementById('gallery-status');
             try {
-                const res = await fetch('Gallery.json', { cache: 'no-store' });
+                const res = await fetch('Gallery.json', {cache: 'no-store'});
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 galleryData = Array.isArray(data) ? data : (data.eventos || []);
